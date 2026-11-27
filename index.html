@@ -1,0 +1,4028 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nước Ép Jixi • Trà Vinh & Thanh Toán VietQR</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fff8f1;
+      background-image:
+        radial-gradient(circle at 10% 8%, rgba(251, 146, 60, 0.16), transparent 38%),
+        radial-gradient(circle at 90% 14%, rgba(52, 211, 153, 0.16), transparent 36%),
+        radial-gradient(circle at 50% 85%, rgba(251, 113, 133, 0.11), transparent 42%);
+      color: #1e293b;
+    }
+    .card-lift {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-3px);
+      border-color: rgba(249, 115, 22, 0.35);
+      box-shadow: 0 16px 28px -12px rgba(249, 115, 22, 0.22);
+    }
+    .shadow-card {
+      box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.06), 0 1px 2px 0 rgba(15, 23, 42, 0.03);
+    }
+    button, select, input {
+      transition: all 0.16s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-20 md:pb-0 antialiased selection:bg-orange-200 selection:text-orange-900">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-orange-100">
+    <div class="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-3">
+      <a href="#" onclick="scrollToTopPage(); return false;" class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-gradient-to-br from-orange-500 via-amber-400 to-emerald-500 flex items-center justify-center text-white font-extrabold text-base sm:text-lg shadow-sm shrink-0">
+          🍊
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <span class="font-extrabold text-sm sm:text-lg text-slate-900 tracking-tight truncate">Nước Ép Jixi</span>
+            <span class="px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">Trà Vinh</span>
+          </div>
+          <p class="hidden sm:block text-[11px] text-slate-500 truncate">Ép tươi theo đơn • Size M 500ml & Size L 700ml</p>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button
+          type="button"
+          id="headerAuthBtn"
+          onclick="openAuthModal('login')"
+          class="inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-2xl bg-white hover:bg-orange-50 text-slate-800 border border-orange-200 font-bold text-[11px] sm:text-sm transition-colors max-w-[140px] sm:max-w-none"
+        >
+          <span class="shrink-0">👤</span>
+          <span id="headerAuthLabel" class="truncate">Tài Khoản</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="openCartDrawer()"
+          class="relative inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 sm:py-2.5 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs sm:text-sm shadow-sm transition-colors shrink-0"
+        >
+          <span>🛒</span>
+          <span class="hidden sm:inline">Giỏ hàng</span>
+          <span id="headerCartBadge" class="px-1.5 sm:px-2 py-0.5 rounded-full bg-white text-orange-600 text-[11px] sm:text-xs font-extrabold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3.5 sm:px-4 py-4 sm:py-6 space-y-5 sm:space-y-6">
+
+    <!-- Hero & Định vị giao hàng -->
+    <section class="grid grid-cols-1 gap-3.5 sm:gap-4 items-stretch">
+      <!-- Intro Card -->
+      <div class="bg-gradient-to-br from-orange-500 via-amber-500 to-rose-400 rounded-3xl p-4 sm:p-6 text-white shadow-card flex flex-col justify-between">
+        <div class="space-y-2">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/20 backdrop-blur-xs text-[11px] sm:text-xs font-bold">
+            ✨ Nguyên liệu tươi mỗi ngày • Giá niêm yết công khai
+          </span>
+          <h1 class="text-xl sm:text-3xl font-extrabold leading-tight">
+            Nước ép trái cây tươi Jixi Trà Vinh
+          </h1>
+          <p class="text-xs sm:text-sm text-orange-50 leading-relaxed">
+            Ép trực tiếp khi khách gọi, chuẩn định lượng từng ly: <strong>Size M (400ml)</strong> vừa vặn giải khát, <strong>Size L (500ml)</strong> thêm sảng khoái. Tùy chọn độ ngọt và lượng đá theo khẩu vị.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 pt-4 mt-3 border-t border-white/20 text-center">
+          <div class="bg-white/15 rounded-2xl p-2 sm:p-2.5">
+            <div class="font-extrabold text-xs sm:text-base">12k – 39k</div>
+            <div class="text-[10px] sm:text-[11px] text-orange-100">3 phân khúc</div>
+          </div>
+          <div class="bg-white/15 rounded-2xl p-2 sm:p-2.5">
+            <div class="font-extrabold text-xs sm:text-base">400 / 500ml</div>
+            <div class="text-[10px] sm:text-[11px] text-orange-100">Size M & Size L</div>
+          </div>
+          <div class="bg-white/15 rounded-2xl p-2 sm:p-2.5">
+            <div class="font-extrabold text-xs sm:text-base">VietQR</div>
+            <div class="text-[10px] sm:text-[11px] text-orange-100">Quét mã nhanh</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter & Search Toolbar -->
+    <section id="menuSection" class="bg-white rounded-3xl p-3.5 sm:p-4 border border-orange-100 shadow-card space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <!-- Segment Tabs -->
+        <div class="flex flex-wrap items-center gap-1.5" id="segmentFilterGroup">
+          <button type="button" data-segment="all" class="segment-btn px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs font-bold bg-orange-500 text-white transition-colors">
+            Tất cả
+          </button>
+          <button type="button" data-segment="binh-dan" class="segment-btn px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-orange-50 transition-colors">
+            Bình dân (12k–18k)
+          </button>
+          <button type="button" data-segment="pho-thong" class="segment-btn px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-orange-50 transition-colors">
+            Phổ thông (18k–25k)
+          </button>
+          <button type="button" data-segment="cao-cap" class="segment-btn px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-orange-50 transition-colors">
+            Cao cấp (32k–39k)
+          </button>
+        </div>
+
+        <!-- Search & Sort -->
+        <div class="flex items-center gap-2">
+          <div class="relative flex-1 sm:w-56">
+            <input
+              type="text"
+              id="menuSearchInput"
+              oninput="onSearchInput(this.value)"
+              placeholder="Tìm dưa hấu, cam, táo..."
+              class="w-full pl-3.5 pr-8 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-800 outline-none focus:border-orange-400"
+            />
+            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">🔍</span>
+          </div>
+          <select
+            id="menuSortSelect"
+            onchange="onSortChange(this.value)"
+            class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 outline-none focus:border-orange-400"
+          >
+            <option value="default">Mặc định</option>
+            <option value="price-asc">Giá thấp → cao</option>
+            <option value="price-desc">Giá cao → thấp</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-[11px] sm:text-xs text-slate-500 pt-1 border-t border-slate-100">
+        <span>Bấm vào tên hoặc hình món để xem định lượng & đánh giá</span>
+        <span id="menuResultCount" class="font-bold text-slate-700 shrink-0">12 món</span>
+      </div>
+    </section>
+
+    <!-- Menu Grid -->
+    <section>
+      <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4"></div>
+
+      <div id="emptyMenuState" class="hidden bg-white rounded-3xl p-10 text-center border border-orange-100 shadow-card space-y-2">
+        <div class="text-3xl">🍹</div>
+        <h3 class="font-bold text-base text-slate-800">Không tìm thấy món phù hợp</h3>
+        <p class="text-xs text-slate-500">Bạn thử đổi từ khóa tìm kiếm hoặc chọn "Tất cả" phân khúc nhé.</p>
+        <button type="button" onclick="resetFilters()" class="mt-2 px-4 py-2 rounded-xl bg-orange-500 text-white text-xs font-bold">
+          Xem toàn bộ thực đơn
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-orange-100 mt-8 sm:mt-10">
+    <div class="max-w-6xl mx-auto px-3.5 sm:px-4 py-4 sm:py-6 flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-3 text-[11px] sm:text-xs text-slate-500 text-center sm:text-left">
+      <div class="space-y-1 max-w-full">
+        <div class="leading-snug">
+          <strong class="text-slate-800">Nước Ép Jixi • Quán A18-05 Đường D9, Long Đức, Vĩnh Long, Việt Nam</strong>
+        </div>
+        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-2 gap-y-0.5 leading-snug">
+          <span>ĐT: <a href="tel:0355576308" class="font-bold text-orange-600 hover:underline">0355576308</a></span>
+          <span aria-hidden="true">•</span>
+          <span>Zalo: <a href="https://zalo.me/0355576308" target="_blank" rel="noopener noreferrer" class="font-bold text-sky-700 hover:underline">0355576308</a></span>
+        </div>
+      </div>
+      <div class="leading-snug">
+        Thanh toán VietQR • Size M (500ml) &amp; Size L (700ml)
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bottom Navigation Bar dành cho điện thoại -->
+  <nav aria-label="Điều hướng nhanh trên điện thoại" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-orange-100 shadow-lg">
+    <div class="grid grid-cols-5 gap-0.5 px-1.5 py-1.5">
+      <button
+        type="button"
+        id="mobileNavHome"
+        onclick="scrollToTopPage()"
+        class="flex flex-col items-center justify-center py-1.5 px-0.5 rounded-2xl text-orange-600 bg-orange-50/80 font-bold text-[10px] transition-colors"
+      >
+        <span class="text-base leading-none mb-0.5">🏠</span>
+        <span class="truncate">Trang chủ</span>
+      </button>
+
+      <button
+        type="button"
+        id="mobileNavLocation"
+        onclick="triggerMobileLocationFlow()"
+        class="flex flex-col items-center justify-center py-1.5 px-0.5 rounded-2xl text-emerald-700 hover:bg-emerald-50/80 font-bold text-[10px] transition-colors"
+      >
+        <span class="text-base leading-none mb-0.5">📍</span>
+        <span id="mobileNavLocationLabel" class="truncate">Định vị</span>
+      </button>
+
+      <button
+        type="button"
+        id="mobileNavCart"
+        onclick="openCartDrawer()"
+        class="relative flex flex-col items-center justify-center py-1.5 px-0.5 rounded-2xl text-slate-600 hover:text-orange-600 font-semibold text-[10px] transition-colors"
+      >
+        <span class="relative text-base leading-none mb-0.5">
+          🛒
+          <span id="mobileCartBadge" class="absolute -top-1.5 -right-3 px-1.5 py-0.2 rounded-full bg-orange-500 text-white text-[10px] font-extrabold">0</span>
+        </span>
+        <span class="truncate">Giỏ hàng</span>
+      </button>
+
+      <button
+        type="button"
+        id="mobileNavOrders"
+        onclick="openPurchasedOrdersFromMobile()"
+        class="flex flex-col items-center justify-center py-1.5 px-0.5 rounded-2xl text-slate-600 hover:text-orange-600 font-semibold text-[10px] transition-colors"
+      >
+        <span class="text-base leading-none mb-0.5">🧾</span>
+        <span class="truncate">Đơn mua</span>
+      </button>
+
+      <button
+        type="button"
+        id="mobileNavAccount"
+        onclick="openAuthModal('login')"
+        class="flex flex-col items-center justify-center py-1.5 px-0.5 rounded-2xl text-slate-600 hover:text-orange-600 font-semibold text-[10px] transition-colors"
+      >
+        <span class="text-base leading-none mb-0.5">👤</span>
+        <span id="mobileNavAccountLabel" class="truncate">Tài Khoản</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Product Detail & Reviews Modal -->
+  <div id="productDetailModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white w-full max-w-2xl max-h-[90vh] rounded-3xl shadow-2xl border border-orange-100 overflow-hidden flex flex-col">
+      <div class="px-4 sm:px-5 py-3.5 sm:py-4 bg-gradient-to-r from-orange-50 to-amber-50 border-b border-orange-100 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <span id="detailEmoji" class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-white shadow-2xs flex items-center justify-center text-xl sm:text-2xl shrink-0">🍉</span>
+          <div class="min-w-0">
+            <span id="detailSegmentBadge" class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Bình dân</span>
+            <h3 id="detailTitle" class="font-extrabold text-sm sm:text-lg text-slate-900 truncate mt-0.5">Nước ép trái cây tươi</h3>
+          </div>
+        </div>
+        <button type="button" onclick="closeProductDetailModal()" class="w-9 h-9 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-bold shrink-0">✕</button>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4">
+        <div class="space-y-2">
+          <p id="detailDescription" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div class="p-3 rounded-2xl bg-orange-50/70 border border-orange-100">
+              <div class="font-bold text-slate-800 mb-0.5">🥤 Định lượng &amp; pha chế</div>
+              <p id="detailRecipeNote" class="text-slate-600 leading-relaxed"></p>
+            </div>
+            <div class="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-100">
+              <div class="font-bold text-emerald-900 mb-0.5">🌿 Mẹo giữ vị tươi ngon</div>
+              <p id="detailBrewTip" class="text-slate-600 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-3.5 sm:p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
+          <div class="flex items-baseline justify-between gap-2">
+            <div class="min-w-0">
+              <span class="text-xs text-slate-500">Dung tích đang chọn: </span>
+              <strong id="detailVolume" class="text-xs text-slate-800">500 ml (Size M (500ml))</strong>
+            </div>
+            <span id="detailPrice" class="text-lg sm:text-xl font-extrabold text-orange-600 shrink-0">12.000đ</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 text-xs">
+            <div>
+              <label for="detailSizeSelect" class="block text-slate-600 font-semibold mb-1">Chọn size ly</label>
+              <select id="detailSizeSelect" onchange="updateDetailPriceDisplay()" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-800 font-medium outline-none focus:border-orange-400">
+                <option value="M">Size M (500ml)</option>
+                <option value="L">Size L (700ml) +4.000đ</option>
+              </select>
+            </div>
+            <div>
+              <label for="detailSweetSelect" class="block text-slate-600 font-semibold mb-1">Độ ngọt</label>
+              <select id="detailSweetSelect" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-800 font-medium outline-none focus:border-orange-400">
+                <option value="Chuẩn vị">Chuẩn vị</option>
+                <option value="Ít ngọt">Ít ngọt</option>
+                <option value="Không thêm đường">Không đường</option>
+              </select>
+            </div>
+            <div>
+              <label for="detailIceSelect" class="block text-slate-600 font-semibold mb-1">Lượng đá</label>
+              <select id="detailIceSelect" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-800 font-medium outline-none focus:border-orange-400">
+                <option value="Đá chuẩn">Đá chuẩn (120–150g)</option>
+                <option value="Ít đá">Ít đá</option>
+                <option value="Không đá">Không đá (giữ lạnh)</option>
+              </select>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-500">Ghi chú dung tích: <strong>Size M</strong> tiêu chuẩn <strong>500ml</strong> • <strong>Size L</strong> ly lớn <strong>700ml</strong> (+4.000đ).</p>
+
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <button type="button" id="detailAddToCartBtn" class="py-2.5 px-3 sm:px-4 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 font-bold text-xs transition-colors">
+              + Thêm vào giỏ hàng
+            </button>
+            <button type="button" id="detailBuyNowBtn" class="py-2.5 px-3 sm:px-4 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs shadow-sm transition-colors">
+              Mua ngay • Thanh toán
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-3 pt-2 border-t border-slate-100">
+          <div class="flex items-center justify-between">
+            <h4 class="font-extrabold text-sm text-slate-900">⭐ Đánh giá từ khách hàng</h4>
+            <span id="detailRatingSummary" class="text-xs font-bold text-amber-600">5.0 ★ (0 đánh giá)</span>
+          </div>
+
+          <form id="reviewForm" onsubmit="submitProductReview(event)" class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input
+                type="text"
+                id="reviewAuthorInput"
+                required
+                placeholder="Tên của bạn (VD: Minh Thư)"
+                class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium outline-none focus:border-orange-400"
+              />
+              <select
+                id="reviewStarSelect"
+                class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 outline-none focus:border-orange-400"
+              >
+                <option value="5">★★★★★ (5/5 - Rất ngon)</option>
+                <option value="4">★★★★☆ (4/5 - Hài lòng)</option>
+                <option value="3">★★★☆☆ (3/5 - Bình thường)</option>
+                <option value="2">★★☆☆☆ (2/5 - Chưa hợp vị)</option>
+                <option value="1">★☆☆☆☆ (1/5 - Cần cải thiện)</option>
+              </select>
+            </div>
+
+            <textarea
+              id="reviewCommentInput"
+              rows="2"
+              required
+              placeholder="Chia sẻ cảm nhận về độ tươi, vị ngọt hay dung tích ly..."
+              class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium outline-none focus:border-orange-400"
+            ></textarea>
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <label for="reviewPhotoInput" class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-orange-50 border border-slate-200 text-xs font-semibold text-slate-700 transition-colors">
+                  <span>📷 Đăng hình thực tế</span>
+                </label>
+                <input
+                  type="file"
+                  id="reviewPhotoInput"
+                  accept="image/*"
+                  onchange="handleReviewImageSelect(event)"
+                  class="hidden"
+                />
+                <span id="reviewPhotoFileName" class="text-[11px] text-slate-400 truncate max-w-[140px]">Chưa chọn ảnh</span>
+              </div>
+
+              <button type="submit" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors">
+                Gửi đánh giá
+              </button>
+            </div>
+
+            <div id="reviewImagePreviewWrapper" class="hidden relative inline-block pt-1">
+              <img id="reviewImagePreview" src="" alt="Xem trước ảnh đánh giá" class="w-24 h-24 object-cover rounded-xl border border-orange-200" />
+              <button
+                type="button"
+                onclick="clearReviewImage()"
+                class="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-rose-500 text-white text-xs font-bold shadow"
+                title="Xóa ảnh"
+              >
+                ✕
+              </button>
+            </div>
+          </form>
+
+          <div id="detailReviewsList" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div id="cartDrawerBackdrop" class="hidden fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs flex justify-end">
+    <div class="bg-white w-full max-w-md h-full shadow-2xl flex flex-col">
+      <div class="px-4 sm:px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-base text-slate-900">🛒 Giỏ hàng Jixi</h3>
+          <p class="text-[11px] text-slate-500">Kiểm tra size ly M/L & phí giao hàng trước khi thanh toán</p>
+        </div>
+        <button type="button" onclick="closeCartDrawer()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">✕</button>
+      </div>
+
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-3.5 sm:p-4 space-y-2.5"></div>
+
+      <div class="p-3.5 sm:p-4 bg-slate-50 border-t border-slate-200/80 space-y-3">
+        <div class="space-y-1.5">
+          <div class="flex items-center gap-1.5">
+            <input
+              type="text"
+              id="promoCodeInput"
+              placeholder="Mã ưu đãi (JIXITV, FREESHIP, COMBO5K)"
+              onkeydown="if(event.key==='Enter'){event.preventDefault();applyPromoCode();}"
+              class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-800 uppercase outline-none focus:border-orange-400"
+            />
+            <button
+              type="button"
+              onclick="applyPromoCode()"
+              class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors shrink-0"
+            >
+              Áp dụng
+            </button>
+          </div>
+          <div id="promoFeedbackText" class="text-[11px] text-slate-500 leading-relaxed">
+            Gợi ý: <button type="button" onclick="quickFillPromo('JIXITV')" class="font-bold text-orange-600 hover:underline">JIXITV</button> (-3.000đ) • <button type="button" onclick="quickFillPromo('FREESHIP')" class="font-bold text-emerald-700 hover:underline">FREESHIP</button> (miễn ship) • <button type="button" onclick="quickFillPromo('COMBO5K')" class="font-bold text-orange-600 hover:underline">COMBO5K</button> (-5.000đ đơn từ 45k)
+          </div>
+        </div>
+
+        <div class="space-y-1 text-xs">
+          <div class="flex justify-between text-slate-600">
+            <span>Tạm tính tiền nước:</span>
+            <span id="cartSubtotalText" class="font-bold text-slate-800">0đ</span>
+          </div>
+          <div class="flex justify-between text-slate-600 gap-2">
+            <span class="truncate">Phí ship (<span id="cartShipZoneLabel">Nhận tại quầy</span>):</span>
+            <div class="text-right shrink-0">
+              <span id="cartShippingText" class="font-bold text-emerald-700">0đ</span>
+              <span id="cartFreeShipReason" class="hidden block text-[10px] font-bold text-emerald-600"></span>
+            </div>
+          </div>
+          <div id="cartDiscountRow" class="hidden flex justify-between text-emerald-700 font-semibold">
+            <span>Ưu đãi (<span id="cartAppliedPromoCode">-</span>):</span>
+            <span id="cartDiscountText">-0đ</span>
+          </div>
+          <div class="flex justify-between text-sm font-extrabold text-slate-900 pt-1.5 border-t border-slate-200">
+            <span>Tổng thanh toán:</span>
+            <span id="cartGrandTotalText" class="text-orange-600 text-base">0đ</span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="btnProceedVietQr"
+          onclick="openPaymentModal()"
+          class="w-full py-3 px-4 rounded-2xl bg-orange-500 hover:bg-orange-600 disabled:bg-slate-300 text-white font-extrabold text-sm shadow-sm transition-colors"
+        >
+          Tiến hành thanh toán
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment & Bill Modal (VietQR + COD + Mã ưu đãi + Ghi chú + Bill) -->
+  <div id="vietQrModal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-5">
+    <div class="bg-white w-full max-w-3xl max-h-[92vh] rounded-3xl shadow-2xl border border-orange-100 overflow-hidden flex flex-col">
+      <div class="px-4 sm:px-5 py-3.5 sm:py-4 bg-gradient-to-r from-emerald-600 via-teal-600 to-orange-500 text-white flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-white/15 backdrop-blur-xs flex items-center justify-center text-lg sm:text-xl shrink-0">
+            🧾
+          </div>
+          <div class="min-w-0">
+            <h3 id="paymentModalTitle" class="font-extrabold text-sm sm:text-lg tracking-tight truncate">Thanh toán & Bill đơn hàng Jixi</h3>
+            <p id="paymentModalSubtitle" class="text-[11px] sm:text-xs text-emerald-50 truncate">Quét mã bằng ứng dụng Ngân hàng hoặc Ví điện tử</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeVietQrModal()" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold transition-colors shrink-0">✕</button>
+      </div>
+
+      <div class="p-3.5 sm:p-6 overflow-y-auto space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch">
+          <div class="md:col-span-6 grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl bg-slate-100 border border-slate-200/80">
+            <button
+              type="button"
+              id="methodTabVietQr"
+              onclick="setPaymentMethod('vietqr')"
+              class="py-2 px-2.5 rounded-xl text-xs font-extrabold bg-white text-emerald-700 shadow-xs transition-all flex items-center justify-center gap-1.5"
+            >
+              <span>📱</span>
+              <span>VietQR Ngân hàng</span>
+            </button>
+            <button
+              type="button"
+              id="methodTabCod"
+              onclick="setPaymentMethod('cod')"
+              class="py-2 px-2.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center gap-1.5"
+            >
+              <span>💵</span>
+              <span>Nhận hàng (COD)</span>
+            </button>
+          </div>
+
+          <div class="md:col-span-6 p-2.5 rounded-2xl bg-amber-50/80 border border-amber-200/80 flex flex-col justify-center space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] px-0.5">
+              <label for="modalPromoCodeInput" class="font-bold text-slate-800">🎟️ Mã ưu đãi</label>
+              <span id="modalPromoBadge" class="font-bold text-emerald-700 bg-emerald-100/80 px-2 py-0.5 rounded-full">Chưa áp dụng</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <input
+                type="text"
+                id="modalPromoCodeInput"
+                placeholder="JIXITV, FREESHIP, COMBO5K"
+                onkeydown="if(event.key==='Enter'){event.preventDefault();applyPromoCode(true);}"
+                class="flex-1 min-w-0 px-3 py-1.5 rounded-xl bg-white border border-amber-200 text-xs font-bold text-slate-800 uppercase outline-none focus:border-orange-400"
+              />
+              <button
+                type="button"
+                onclick="applyPromoCode(true)"
+                class="px-3.5 py-1.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold transition-colors shrink-0 shadow-2xs"
+              >
+                Áp dụng
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-1 pt-0.5 text-[10px]">
+              <span class="text-slate-500 font-medium">Gợi ý:</span>
+              <button type="button" onclick="quickApplyModalPromo('JIXITV')" class="px-2 py-0.5 rounded-lg bg-white hover:bg-orange-100 text-orange-700 border border-amber-200 font-bold">
+                JIXITV (-3k)
+              </button>
+              <button type="button" onclick="quickApplyModalPromo('FREESHIP')" class="px-2 py-0.5 rounded-lg bg-white hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-bold">
+                FREESHIP
+              </button>
+              <button type="button" onclick="quickApplyModalPromo('COMBO5K')" class="px-2 py-0.5 rounded-lg bg-white hover:bg-orange-100 text-orange-700 border border-amber-200 font-bold">
+                COMBO5K (-5k ≥45k)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+          <div class="md:col-span-6 space-y-3">
+            <div id="vietQrPaymentSection" class="p-4 rounded-3xl bg-gradient-to-b from-slate-50 to-orange-50/30 border border-slate-200/90 flex flex-col items-center text-center space-y-3">
+              <div class="w-full flex items-center justify-between gap-2 text-xs">
+                <label for="bankBinSelect" class="font-semibold text-slate-600 shrink-0">Ngân hàng:</label>
+                <select
+                  id="bankBinSelect"
+                  onchange="refreshVietQrCode()"
+                  class="flex-1 min-w-0 px-3 py-1.5 rounded-xl bg-white border border-slate-200 font-bold text-slate-800 outline-none focus:border-emerald-500"
+                >
+                  <option value="970424">Shinhan Bank (SHB)</option>
+                  <option value="970436">Vietcombank (VCB)</option>
+                </select>
+              </div>
+
+              <div class="bg-white p-3.5 rounded-3xl border border-orange-100 shadow-sm inline-flex flex-col items-center">
+                <canvas id="vietQrCanvas" class="w-40 h-40 sm:w-48 sm:h-48 rounded-xl"></canvas>
+                <span class="mt-2 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-extrabold tracking-wider border border-emerald-200/70">
+                  NAPAS 247 • VIETQR CHUẨN
+                </span>
+              </div>
+
+              <div class="w-full space-y-2 text-xs bg-white p-3.5 rounded-2xl border border-slate-200/80 text-left shadow-2xs">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-slate-500">Chủ tài khoản:</span>
+                  <span class="font-extrabold text-slate-900">Nguyen Huynh Thanh Nha</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-slate-500">Số tài khoản:</span>
+                  <div class="flex items-center gap-1.5">
+                    <span id="qrAccountNumberText" class="font-extrabold text-slate-900">0915030496</span>
+                    <button
+                      type="button"
+                      onclick="copyCurrentAccountNumber()"
+                      class="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] font-bold text-slate-700"
+                    >
+                      Copy
+                    </button>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-slate-500">Số tiền:</span>
+                  <span id="qrAmountText" class="font-extrabold text-orange-600 text-sm">0đ</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-slate-500">Nội dung CK:</span>
+                  <div class="flex items-center gap-1.5">
+                    <span id="qrTransferNoteText" class="px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 font-extrabold text-[11px] border border-emerald-200/70">Jixi - 1000</span>
+                    <button
+                      type="button"
+                      onclick="copyCurrentTransferNote()"
+                      class="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] font-bold text-slate-700"
+                    >
+                      Copy
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="codPaymentSection" class="hidden p-4 rounded-3xl bg-gradient-to-b from-orange-50/90 to-amber-50/60 border border-orange-200/80 space-y-3.5">
+              <div class="flex items-start gap-3">
+                <span class="w-11 h-11 rounded-2xl bg-orange-500 text-white flex items-center justify-center text-xl shadow-xs shrink-0">🛵</span>
+                <div class="space-y-1">
+                  <h4 class="font-extrabold text-sm text-slate-900">Thanh toán khi nhận hàng / Nhận tại quầy</h4>
+                  <p class="text-xs text-slate-600 leading-relaxed">
+                    Quầy Jixi ép tươi theo đơn — bạn có thể nhận trực tiếp tại quầy (0đ ship) hoặc giao tận nơi và thanh toán tiền mặt theo bill.
+                  </p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-white/80 border border-orange-200/70 text-xs">
+                <button
+                  type="button"
+                  id="codFulfillmentDeliveryBtn"
+                  onclick="setFulfillmentMode('delivery')"
+                  class="py-2 px-2.5 rounded-xl font-bold text-slate-600 hover:text-slate-900 transition-all"
+                >
+                  🛵 Giao tận nơi
+                </button>
+                <button
+                  type="button"
+                  id="codFulfillmentPickupBtn"
+                  onclick="setFulfillmentMode('pickup')"
+                  class="py-2 px-2.5 rounded-xl font-extrabold bg-orange-500 text-white shadow-2xs transition-all"
+                >
+                  🏪 Nhận tại quầy
+                </button>
+              </div>
+
+              <div class="p-3 rounded-2xl bg-white/90 border border-orange-100 space-y-2.5 text-xs">
+                <div class="text-[11px] font-bold text-slate-500">Thông tin liên hệ</div>
+                <input
+                  type="text"
+                  id="codCustomerName"
+                  placeholder="Tên người nhận (VD: Minh Thư)"
+                  class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-800 outline-none focus:border-orange-400 focus:bg-white"
+                />
+                <input
+                  type="tel"
+                  id="codCustomerPhone"
+                  placeholder="Số điện thoại liên hệ"
+                  class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-800 outline-none focus:border-orange-400 focus:bg-white"
+                />
+              </div>
+            </div>
+
+            <div class="p-3 rounded-2xl bg-orange-50/50 border border-orange-100 space-y-1.5 text-xs">
+              <label for="orderNoteInput" class="block text-[11px] font-bold text-slate-700">📝 Ghi chú cho đơn hàng</label>
+              <input
+                type="text"
+                id="orderNoteInput"
+                oninput="onOrderNoteInput(this.value)"
+                placeholder="VD: Ít đường, thêm ống hút, gọi trước khi giao..."
+                class="w-full px-3 py-2 rounded-xl bg-white border border-orange-200/80 text-xs font-medium text-slate-800 outline-none focus:border-orange-400"
+              />
+            </div>
+          </div>
+
+          <div class="md:col-span-6 flex flex-col justify-between space-y-3">
+            <div class="p-4 rounded-3xl bg-white border border-slate-200/90 shadow-xs space-y-3">
+              <div class="flex items-start justify-between gap-2 border-b border-dashed border-slate-200 pb-2.5">
+                <div class="min-w-0">
+                  <span class="text-xs font-extrabold text-slate-900">🧾 Bill thanh toán • <span id="billOrderCodeLabel" class="text-emerald-700">Jixi - 1000</span></span>
+                  <p id="billShippingLocationLine" class="text-[11px] text-slate-500 mt-0.5 leading-snug">Vị trí: Nhận trực tiếp tại quầy Nước Ép Jixi Trà Vinh (0.0 km)</p>
+                </div>
+                <button type="button" onclick="regenerateOrderCode()" class="px-2.5 py-1 rounded-xl bg-orange-50 hover:bg-orange-100 text-[11px] font-bold text-orange-600 transition-colors shrink-0">↻ Đổi mã</button>
+              </div>
+
+              <ul id="qrOrderSummaryList" class="space-y-2 text-xs text-slate-700 max-h-44 overflow-y-auto pr-0.5"></ul>
+
+              <div id="billOrderNoteBox" class="hidden p-2.5 rounded-2xl bg-amber-50/80 border border-amber-200/70 text-[11px] text-slate-700">
+                <span class="font-bold text-amber-800">📝 Ghi chú: </span>
+                <span id="billOrderNoteText" class="break-words"></span>
+              </div>
+
+              <div class="pt-2.5 border-t border-dashed border-slate-200 space-y-1.5 text-xs">
+                <div class="flex justify-between text-slate-600">
+                  <span>Tiền nước ép:</span>
+                  <span id="billSubtotalText" class="font-semibold text-slate-800">0đ</span>
+                </div>
+                <div class="flex justify-between items-start gap-2 text-slate-700">
+                  <span id="billShippingDetailLabel" class="leading-snug">Phí ship theo vị trí (0.0 km):</span>
+                  <span id="billShippingFeeText" class="font-bold text-emerald-700 shrink-0">0đ</span>
+                </div>
+                <div id="billDiscountRow" class="hidden flex justify-between text-emerald-700 font-semibold">
+                  <span id="billDiscountLabel">Mã ưu đãi:</span>
+                  <span id="billDiscountText">-0đ</span>
+                </div>
+                <div class="flex justify-between items-baseline pt-2.5 mt-1 border-t border-slate-200 text-sm font-extrabold text-slate-900">
+                  <span>Tổng thanh toán:</span>
+                  <span id="billGrandTotalText" class="text-orange-600 text-lg">0đ</span>
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              id="btnConfirmOrderAction"
+              onclick="confirmOrderPaid()"
+              class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-sm shadow-md transition-all flex items-center justify-center gap-2"
+            >
+              <span>✓ Tôi đã chuyển khoản xong</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastMessage" class="hidden fixed bottom-20 md:bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs font-bold shadow-lg max-w-[90vw] text-center"></div>
+
+  <!-- Modal chọn phương thức thanh toán khi Mua ngay -->
+  <div id="buyNowPaymentChoiceModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-orange-100 overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-orange-500 to-amber-500 text-white flex items-center justify-between gap-3">
+        <div>
+          <h3 class="font-extrabold text-base">⚡ Mua ngay • Chọn hình thức thanh toán</h3>
+          <p id="buyNowChoiceItemLabel" class="text-[11px] text-orange-50 mt-0.5">Món đã chọn</p>
+        </div>
+        <button type="button" onclick="closeBuyNowChoiceModal()" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold">✕</button>
+      </div>
+
+      <div class="p-5 space-y-3">
+        <div class="p-3 rounded-2xl bg-orange-50/80 border border-orange-100 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-extrabold text-slate-800">Số lượng ly mua ngay</div>
+            <div id="buyNowUnitPriceHint" class="text-[11px] text-slate-500">0đ / ly</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              onclick="changeBuyNowQty(-1)"
+              class="w-8 h-8 rounded-xl bg-white border border-orange-200 font-extrabold text-sm text-slate-800 hover:bg-orange-100 flex items-center justify-center transition-colors"
+              aria-label="Giảm số lượng mua ngay"
+            >
+              -
+            </button>
+            <span id="buyNowQtyValue" class="w-6 text-center text-sm font-extrabold text-slate-900">1</span>
+            <button
+              type="button"
+              onclick="changeBuyNowQty(1)"
+              class="w-8 h-8 rounded-xl bg-white border border-orange-200 font-extrabold text-sm text-slate-800 hover:bg-orange-100 flex items-center justify-center transition-colors"
+              aria-label="Tăng số lượng mua ngay"
+            >
+              +
+            </button>
+          </div>
+        </div>
+
+        <p class="text-xs text-slate-600">Chọn cách bạn muốn thanh toán cho đơn mua ngay này:</p>
+
+        <button
+          type="button"
+          onclick="confirmBuyNowPaymentMethod('vietqr')"
+          class="w-full p-3.5 rounded-2xl border-2 border-emerald-200 hover:border-emerald-500 bg-emerald-50/50 hover:bg-emerald-50 text-left flex items-center justify-between gap-3 transition-all group"
+        >
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-lg font-bold shrink-0">🏦</span>
+            <div>
+              <div class="font-extrabold text-sm text-slate-900 group-hover:text-emerald-700">Thanh toán qua ngân hàng (VietQR)</div>
+              <div class="text-[11px] text-slate-500">Quét mã QR chuẩn NAPAS • Tự động điền số tiền & mã đơn</div>
+            </div>
+          </div>
+          <span class="text-emerald-700 font-extrabold text-sm">→</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="confirmBuyNowPaymentMethod('cod')"
+          class="w-full p-3.5 rounded-2xl border-2 border-orange-200 hover:border-orange-500 bg-orange-50/50 hover:bg-orange-50 text-left flex items-center justify-between gap-3 transition-all group"
+        >
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-orange-500 text-white flex items-center justify-center text-lg font-bold shrink-0">💵</span>
+            <div>
+              <div class="font-extrabold text-sm text-slate-900 group-hover:text-orange-700">Thanh toán khi nhận hàng (COD)</div>
+              <div class="text-[11px] text-slate-500">Trả tiền mặt trực tiếp khi nhận nước ép tươi</div>
+            </div>
+          </div>
+          <span class="text-orange-600 font-extrabold text-sm">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth Modal: Đăng nhập / Đăng ký / Trang Cá Nhân Khách Hàng -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-4">
+    <div class="bg-white w-full max-w-lg max-h-[90vh] rounded-3xl shadow-2xl border border-orange-100 overflow-hidden flex flex-col">
+      <div class="px-4 sm:px-5 py-3.5 sm:py-4 bg-gradient-to-r from-orange-500 via-amber-500 to-emerald-600 text-white flex items-center justify-between gap-3 shrink-0">
+        <div class="min-w-0">
+          <h3 id="authModalTitle" class="font-extrabold text-sm sm:text-lg truncate">Tài khoản Nước Ép Jixi</h3>
+          <p id="authModalSubtitle" class="text-[11px] text-orange-50 truncate">Đăng nhập hoặc đăng ký để lưu thông tin & đơn hàng</p>
+        </div>
+        <button type="button" onclick="closeAuthModal()" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold shrink-0">✕</button>
+      </div>
+
+      <div class="p-3.5 sm:p-5 space-y-3.5 sm:space-y-4 overflow-y-auto">
+        <div id="authTabsBar" class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-slate-100 border border-slate-200/80">
+          <button
+            type="button"
+            id="authTabLogin"
+            onclick="switchAuthTab('login')"
+            class="py-2 px-3 rounded-xl text-xs font-extrabold bg-white text-orange-600 shadow-2xs transition-all"
+          >
+            Đăng nhập
+          </button>
+          <button
+            type="button"
+            id="authTabRegister"
+            onclick="switchAuthTab('register')"
+            class="py-2 px-3 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition-all"
+          >
+            Đăng ký
+          </button>
+        </div>
+
+        <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="space-y-3 text-xs">
+          <div>
+            <label for="loginPhoneInput" class="block font-semibold text-slate-700 mb-1">Số điện thoại hoặc Email</label>
+            <input
+              type="text"
+              id="loginPhoneInput"
+              required
+              placeholder="VD: 0912345678 hoặc khach@jixi.vn"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 font-medium text-slate-800 outline-none focus:border-orange-400 focus:bg-white"
+            />
+          </div>
+          <div>
+            <label for="loginPasswordInput" class="block font-semibold text-slate-700 mb-1">Mật khẩu</label>
+            <input
+              type="password"
+              id="loginPasswordInput"
+              required
+              placeholder="Nhập mật khẩu"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 font-medium text-slate-800 outline-none focus:border-orange-400 focus:bg-white"
+            />
+          </div>
+          <p id="authErrorText" class="hidden text-rose-600 font-semibold"></p>
+          <button
+            type="submit"
+            class="w-full py-3 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white font-extrabold text-sm shadow-sm transition-colors"
+          >
+            Đăng nhập ngay
+          </button>
+        </form>
+
+        <form id="registerForm" onsubmit="handleRegisterSubmit(event)" class="hidden space-y-3 text-xs">
+          <div>
+            <label for="registerNameInput" class="block font-semibold text-slate-700 mb-1">Họ và tên</label>
+            <input
+              type="text"
+              id="registerNameInput"
+              required
+              placeholder="VD: Nguyễn Minh Thư"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 font-medium text-slate-800 outline-none focus:border-orange-400 focus:bg-white"
+            />
+          </div>
+          <div>
+            <label for="registerPhoneInput" class="block font-semibold text-slate-700 mb-1">Số điện thoại</label>
+            <input
+              type="tel"
+              id="registerPhoneInput"
+              required
+              placeholder="VD: 0915030496"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 font-medium text-slate-800 outline-none focus:border-orange-400 focus:bg-white"
+            />
+          </div>
+          <div>
+            <label for="registerPasswordInput" class="block font-semibold text-slate-700 mb-1">Mật khẩu (tối thiểu 4 ký tự)</label>
+            <input
+              type="password"
+              id="registerPasswordInput"
+              required
+              minlength="4"
+              placeholder="Tạo mật khẩu"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 font-medium text-slate-800 outline-none focus:border-orange-400 focus:bg-white"
+            />
+          </div>
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <label for="registerAddressInput" class="font-semibold text-slate-700">Địa chỉ giao hàng</label>
+              <button
+                type="button"
+                id="btnRegisterDetectGps"
+                onclick="detectRegisterLocation()"
+                class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 active:bg-emerald-200 text-emerald-700 border border-emerald-200 font-bold text-[11px] transition-colors shrink-0"
+              >
+                <span>🛰️ Định vị vị trí</span>
+              </button>
+            </div>
+            <input
+              type="text"
+              id="registerAddressInput"
+              required
+              oninput="onRegisterAddressInput(this.value)"
+              placeholder="Bấm Định vị vị trí hoặc nhập địa chỉ (Long Đức, Vĩnh Long...)"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-medium text-slate-800 outline-none focus:border-orange-400 focus:bg-white"
+            />
+            <p id="registerLocationStatus" class="text-[11px] text-slate-500 mt-1 leading-snug">
+              Bấm Định vị vị trí trên điện thoại để tự động lấy địa chỉ &amp; khoảng cách từ Quán Jixi.
+            </p>
+          </div>
+          <p id="registerErrorText" class="hidden text-rose-600 font-semibold"></p>
+          <button
+            type="submit"
+            class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-sm transition-colors"
+          >
+            Tạo tài khoản Jixi
+          </button>
+        </form>
+
+        <!-- Khu vực Cá Nhân Khách Hàng khi đã đăng nhập -->
+        <div id="loggedInProfileView" class="hidden space-y-3.5 text-xs">
+          <div class="p-3 sm:p-3.5 rounded-2xl bg-gradient-to-r from-orange-50 to-emerald-50/70 border border-orange-100 flex items-center justify-between gap-2.5">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]">✓ Thành viên Jixi</span>
+                <span id="profileMemberTier" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold text-[10px]">🌱 Hạng Tươi Mát</span>
+              </div>
+              <div id="profileNameText" class="font-extrabold text-sm sm:text-base text-slate-900 mt-1 truncate">Khách hàng</div>
+              <div id="profileContactText" class="text-[11px] text-slate-600 truncate"></div>
+            </div>
+
+            <div class="p-2.5 rounded-2xl bg-white border border-orange-200/80 text-right shrink-0 shadow-2xs space-y-1">
+              <div class="text-[10px] font-bold text-slate-400 uppercase">Điểm tích lũy</div>
+              <div id="profilePointsText" class="text-sm sm:text-base font-extrabold text-orange-600 leading-tight">0 điểm</div>
+              <div class="text-[10px] text-slate-500">+1đ/10k</div>
+              <button
+                type="button"
+                onclick="openRewardsModal()"
+                class="w-full py-1 px-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-[11px] shadow-2xs transition-colors"
+              >
+                🎁 Đổi điểm
+              </button>
+            </div>
+          </div>
+
+          <!-- 3 Tab chính của trang cá nhân: Đơn đã mua, Thông tin, Mã ưu đãi -->
+          <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-slate-100 border border-slate-200/80">
+            <button
+              type="button"
+              id="personalTabOrders"
+              onclick="switchPersonalTab('orders')"
+              class="py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold text-slate-600 hover:text-slate-900 transition-all whitespace-nowrap"
+            >
+              🧾 Đơn đã mua
+            </button>
+            <button
+              type="button"
+              id="personalTabInfo"
+              onclick="switchPersonalTab('info')"
+              class="py-2 px-2 rounded-xl text-[11px] sm:text-xs font-extrabold bg-white text-orange-600 shadow-2xs transition-all whitespace-nowrap"
+            >
+              👤 Thông tin
+            </button>
+            <button
+              type="button"
+              id="personalTabPromos"
+              onclick="switchPersonalTab('promos')"
+              class="py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold text-slate-600 hover:text-slate-900 transition-all whitespace-nowrap"
+            >
+              🎟️ Mã ưu đãi
+            </button>
+          </div>
+
+          <!-- Tab 1: Thông tin cá nhân -->
+          <div id="personalPanelInfo" class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+            <div>
+              <label for="profileEditNameInput" class="block font-semibold text-slate-700 mb-1">Họ và tên</label>
+              <input
+                type="text"
+                id="profileEditNameInput"
+                class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 font-medium text-slate-800 outline-none focus:border-orange-400"
+              />
+            </div>
+            <div>
+              <label for="profileEditContactInput" class="block font-semibold text-slate-700 mb-1">Số điện thoại / Liên hệ</label>
+              <input
+                type="text"
+                id="profileEditContactInput"
+                class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 font-medium text-slate-800 outline-none focus:border-orange-400"
+              />
+            </div>
+            <div>
+              <label for="profileEditAddressInput" class="block font-semibold text-slate-700 mb-1">Địa chỉ nhận hàng mặc định</label>
+              <input
+                type="text"
+                id="profileEditAddressInput"
+                placeholder="Nhập địa chỉ giao hàng tại Trà Vinh"
+                class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 font-medium text-slate-800 outline-none focus:border-orange-400"
+              />
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <span id="profileAddressText" class="text-[11px] text-emerald-700 font-medium truncate"></span>
+              <button
+                type="button"
+                onclick="savePersonalProfileInfo()"
+                class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-colors shrink-0"
+              >
+                Lưu thông tin
+              </button>
+            </div>
+          </div>
+
+          <!-- Tab 2: Đơn đã mua + Thêm giỏ -->
+          <div id="personalPanelOrders" class="hidden space-y-2">
+            <div class="flex items-center justify-between text-[11px] text-slate-500">
+              <span class="font-bold text-slate-800">Đơn hàng đã mua</span>
+              <span>Bấm "+ Thêm giỏ" để đặt lại</span>
+            </div>
+            <div id="profileOrdersList" class="max-h-56 overflow-y-auto space-y-2 pr-0.5"></div>
+          </div>
+
+          <!-- Tab 3: Mã ưu đãi (3 mã mặc định dùng 1 lần / tài khoản) -->
+          <div id="personalPanelPromos" class="hidden space-y-2">
+            <div class="flex items-center justify-between text-[11px] text-slate-500">
+              <span class="font-bold text-slate-800">Ví mã ưu đãi của bạn</span>
+              <span id="personalVoucherCountLabel" class="font-bold text-orange-600">3 mã khả dụng</span>
+            </div>
+            <div id="personalPromosList" class="max-h-56 overflow-y-auto space-y-2 pr-0.5"></div>
+          </div>
+
+          <button
+            type="button"
+            onclick="handleLogoutUser()"
+            class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-600 font-bold transition-colors"
+          >
+            Đăng xuất
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal riêng: Đổi thưởng khi tích điểm -->
+  <div id="rewardsModal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white w-full max-w-md max-h-[88vh] rounded-3xl shadow-2xl border border-orange-100 overflow-hidden flex flex-col">
+      <div class="px-5 py-4 bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white flex items-center justify-between gap-3 shrink-0">
+        <div>
+          <h3 class="font-extrabold text-base">🎁 Đổi thưởng khi tích điểm</h3>
+          <p class="text-[11px] text-amber-50 mt-0.5">Dùng điểm tích lũy để đổi giảm giá hoặc miễn ship</p>
+        </div>
+        <button type="button" onclick="closeRewardsModal()" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold">✕</button>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-3 text-xs">
+        <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200/80 flex items-center justify-between gap-2">
+          <span class="font-semibold text-slate-700">Số điểm hiện có:</span>
+          <span id="redeemablePointsPill" class="px-3 py-1 rounded-full bg-white text-orange-600 font-extrabold text-xs border border-amber-200 shadow-2xs">0 điểm khả dụng</span>
+        </div>
+
+        <div id="loyaltyRewardsList" class="space-y-2.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DỮ LIỆU THỰC ĐƠN NƯỚC ÉP JIXI, KHU VỰC GIAO HÀNG & ƯU ĐÃI
+    // =========================================================================
+    const SIZE_CONFIG = {
+      M: { code: 'M', label: 'Size M (500ml)', volumeText: '500 ml', extraPrice: 0 },
+      L: { code: 'L', label: 'Size L (700ml)', volumeText: '700 ml', extraPrice: 4000 }
+    };
+
+    const SEGMENT_META = {
+      'binh-dan': { label: 'Bình dân', badgeClass: 'bg-emerald-100 text-emerald-800' },
+      'pho-thong': { label: 'Phổ thông', badgeClass: 'bg-amber-100 text-amber-800' },
+      'cao-cap': { label: 'Cao cấp', badgeClass: 'bg-orange-100 text-orange-800' }
+    };
+
+    const BANK_ACCOUNTS = {
+      '970424': { bankName: 'Shinhan Bank (SHB)', accountNo: '0915030496', accountName: 'Nguyen Huynh Thanh Nha' },
+      '970436': { bankName: 'Vietcombank (VCB)', accountNo: '9389596239', accountName: 'Nguyen Huynh Thanh Nha' }
+    };
+
+    const JIXI_ORIGIN = {
+      lat: 9.9182,
+      lng: 106.3118,
+      address: 'Quán A18-05 Đường D9, Long Đức, Vĩnh Long, Việt Nam'
+    };
+
+    // Tọa độ tham chiếu các khu vực tại Long Đức / Vĩnh Long / Trà Vinh giúp tính khoảng cách nhanh & chính xác
+    const TRA_VINH_AREA_COORDS = [
+      { keys: ['a18-05', 'duong d9', 'long duc', 'kcn long duc', 'phuong long duc'], lat: 9.9182, lng: 106.3118, label: 'Đường D9, Long Đức, Vĩnh Long' },
+      { keys: ['chau thanh', 'huyen chau thanh'], lat: 9.8995, lng: 106.2995, label: 'Châu Thành, Vĩnh Long' },
+      { keys: ['cang long', 'huyen cang long'], lat: 9.9942, lng: 106.2089, label: 'Càng Long, Vĩnh Long' },
+      { keys: ['tieu can', 'huyen tieu can'], lat: 9.8045, lng: 106.2248, label: 'Tiểu Cần, Vĩnh Long' },
+      { keys: ['cau ke', 'huyen cau ke'], lat: 9.9636, lng: 106.0631, label: 'Cầu Kè, Vĩnh Long' },
+      { keys: ['cau ngang', 'huyen cau ngang'], lat: 9.7695, lng: 106.3942, label: 'Cầu Ngang, Vĩnh Long' },
+      { keys: ['tra cu', 'huyen tra cu'], lat: 9.7081, lng: 106.2636, label: 'Trà Cú, Vĩnh Long' },
+      { keys: ['duyen hai', 'thi xa duyen hai', 'huyen duyen hai'], lat: 9.6442, lng: 106.4945, label: 'Duyên Hải, Vĩnh Long' },
+      { keys: ['ao ba om'], lat: 9.9146, lng: 106.3145, label: 'Ao Bà Om, Long Đức, Vĩnh Long' },
+      { keys: ['tp tra vinh', 'thanh pho tra vinh', 'tra vinh', 'vinh long'], lat: 9.9347, lng: 106.3411, label: 'Vĩnh Long' }
+    ];
+
+    const PROMO_CODES = {
+      JIXITV: { code: 'JIXITV', type: 'fixed', value: 3000, minSubtotal: 0, label: 'Giảm 3.000đ mừng Jixi Trà Vinh' },
+      FREESHIP: { code: 'FREESHIP', type: 'freeship', value: 0, minSubtotal: 0, label: 'Miễn phí 100% phí ship theo vị trí' },
+      COMBO5K: { code: 'COMBO5K', type: 'fixed', value: 5000, minSubtotal: 45000, label: 'Giảm 5.000đ cho đơn nước từ 45.000đ' }
+    };
+
+    const DEFAULT_USER_VOUCHERS = ['JIXITV', 'FREESHIP', 'COMBO5K'];
+    let guestUsedVouchers = [];
+
+    const LOYALTY_REWARDS = [
+      {
+        id: 'reward-5k',
+        title: 'Giảm 5.000đ',
+        subtitle: '5 điểm • Áp dụng đơn nước',
+        cost: 5,
+        promoCode: 'REWARD5K',
+        promoSpec: { code: 'REWARD5K', type: 'fixed', value: 5000, minSubtotal: 0, label: 'Đổi thưởng -5.000đ từ điểm tích lũy' }
+      },
+      {
+        id: 'reward-freeship',
+        title: 'Miễn phí ship',
+        subtitle: '8 điểm • Giảm 100% phí ship',
+        cost: 8,
+        promoCode: 'REWARDFREE',
+        promoSpec: { code: 'REWARDFREE', type: 'freeship', value: 0, minSubtotal: 0, label: 'Đổi thưởng miễn phí ship từ điểm tích lũy' }
+      },
+      {
+        id: 'reward-12k',
+        title: 'Giảm 12.000đ',
+        subtitle: '12 điểm • Tương đương 1 ly tươi',
+        cost: 12,
+        promoCode: 'REWARD12K',
+        promoSpec: { code: 'REWARD12K', type: 'fixed', value: 12000, minSubtotal: 0, label: 'Đổi thưởng -12.000đ từ điểm tích lũy' }
+      }
+    ];
+
+    const MENU_ITEMS = [
+      {
+        id: 'dua-hau',
+        name: 'Nước ép dưa hấu',
+        segment: 'binh-dan',
+        basePrice: 12000,
+        emoji: '🍉',
+        description: 'Dưa hấu đỏ tươi chín mọng ép trực tiếp, ngọt thanh dịu mát dễ uống.',
+        recipeNote: 'Dưa hấu 300–350g • Đá 120–150g • Ép tươi theo đơn',
+        brewTip: 'Chọn dưa chín đỏ, thơm tự nhiên, cân bằng vị ngọt mà không cần pha loãng.',
+        reviews: [
+          { author: 'Lan Anh', rating: 5, comment: 'Dưa ngọt thanh, không bị bở, ép xong giao liền rất mát.', image: '' }
+        ]
+      },
+      {
+        id: 'thom',
+        name: 'Nước ép thơm (dứa)',
+        segment: 'binh-dan',
+        basePrice: 12000,
+        emoji: '🍍',
+        description: 'Thơm chín vừa gọt sạch mắt, hương thơm rõ nét và vị chua ngọt hài hòa.',
+        recipeNote: 'Thơm gọt 220–260g • Đường nước 5–10ml • Đá 120–150g',
+        brewTip: 'Dùng thơm chín vừa để giữ hương thơm đặc trưng và độ chua dễ chịu.',
+        reviews: []
+      },
+      {
+        id: 'chanh-day',
+        name: 'Nước chanh dây',
+        segment: 'binh-dan',
+        basePrice: 15000,
+        emoji: '🍋',
+        description: 'Chanh dây thơm mát lọc hạt tinh tế, cân chỉnh chua ngọt vừa miệng.',
+        recipeNote: 'Ruột chanh dây 50–70g • Đường nước 12–18ml • Đá 120–150g',
+        brewTip: 'Lọc nhẹ nhàng qua rây để giữ vị chua thơm thanh mà không bị đắng hạt.',
+        reviews: []
+      },
+      {
+        id: 'oi-coc',
+        name: 'Nước ép ổi / cóc',
+        segment: 'binh-dan',
+        basePrice: 15000,
+        emoji: '🍈',
+        description: 'Hương vị trái cây miền vườn tươi mát, ép sạch và lọc mịn theo khẩu vị.',
+        recipeNote: 'Ổi 250–300g hoặc Cóc 220–260g • Đá 120–150g',
+        brewTip: 'Ổi chín vừa thơm dịu, cóc chua thanh cân bằng đường nước từng chút.',
+        reviews: []
+      },
+      {
+        id: 'cam-vat-nho',
+        name: 'Cam vắt size nhỏ',
+        segment: 'binh-dan',
+        basePrice: 18000,
+        emoji: '🍊',
+        description: 'Cam tươi vắt tại chỗ, kiểm soát lực vắt để giữ vị ngọt thanh không đắng vỏ.',
+        recipeNote: 'Cam tươi 2–3 quả (~160–200ml nước cốt) • Đá 120–150g',
+        brewTip: 'Vắt nhẹ nhàng tránh ép mạnh phần vỏ tinh dầu và cùi trắng.',
+        reviews: []
+      },
+      {
+        id: 'ca-rot',
+        name: 'Nước ép cà rốt',
+        segment: 'pho-thong',
+        basePrice: 18000,
+        emoji: '🥕',
+        description: 'Cà rốt tươi chắc ép nguyên chất, màu cam đẹp mắt và vị ngọt tự nhiên.',
+        recipeNote: 'Cà rốt 180–220g • Nước cam/nước lọc 40–60ml • Đá 120–150g',
+        brewTip: 'Có thể phối thêm chút cam hoặc thơm để hương vị tròn đầy hơn.',
+        reviews: []
+      },
+      {
+        id: 'cam-ca-rot',
+        name: 'Cam cà rốt "Cam nắng"',
+        segment: 'pho-thong',
+        basePrice: 22000,
+        emoji: '🌞',
+        description: 'Phối vị cam tươi và nước ép cà rốt theo tỷ lệ hài hòa, dễ uống và sảng khoái.',
+        recipeNote: 'Nước cam 120ml • Cà rốt ép 120–150g • Đá 120–150g',
+        brewTip: 'Vị cam làm dịu vị cà rốt tự nhiên, tạo màu vàng cam rạng rỡ.',
+        reviews: []
+      },
+      {
+        id: 'oi-thom',
+        name: 'Ổi thơm',
+        segment: 'pho-thong',
+        basePrice: 22000,
+        emoji: '🍹',
+        description: 'Sự kết hợp giữa thân vị ổi tươi và hương thơm dứa tự nhiên cân bằng.',
+        recipeNote: 'Ổi 160g • Thơm 120g • Nước lọc 0–20ml • Đá 120–150g',
+        brewTip: 'Ổi tạo độ đậm đà, thơm làm nổi bật hương trái cây nhiệt đới.',
+        reviews: []
+      },
+      {
+        id: 'nhiet-doi',
+        name: 'Nhiệt đới "Tropical 3 tầng"',
+        segment: 'pho-thong',
+        basePrice: 25000,
+        emoji: '🏝️',
+        description: 'Phối vị dưa hấu, thơm và cam tươi đầy sức sống, khuấy đều trước khi thưởng thức.',
+        recipeNote: 'Dưa hấu 100g • Thơm 80g • Nước cam 70–80ml • Đá 120–150g',
+        brewTip: 'Giữ tỷ lệ cân bằng giữa 3 loại quả để không vị nào lấn át.',
+        reviews: []
+      },
+      {
+        id: 'tao-ep',
+        name: 'Táo ép nguyên chất',
+        segment: 'cao-cap',
+        basePrice: 32000,
+        emoji: '🍎',
+        description: 'Táo giòn ngọt thơm ép tươi theo đơn, giữ độ tươi sáng và vị thanh tự nhiên.',
+        recipeNote: 'Táo 250–300g • Chanh tươi 2–3ml • Đá 120–150g',
+        brewTip: 'Ép xong khuấy nhẹ với chút chanh tươi để giữ màu đẹp.',
+        reviews: []
+      },
+      {
+        id: 'cam-tuoi-chon-loc',
+        name: 'Cam tươi chọn lọc',
+        segment: 'cao-cap',
+        basePrice: 35000,
+        emoji: '🍊',
+        description: 'Cam chọn lọc kỹ lưỡng, vắt tươi theo đơn với hương vị đậm đà sảng khoái.',
+        recipeNote: 'Cam chọn lọc chuẩn định lượng • Ép tươi theo đơn • Đá 120–150g',
+        brewTip: 'Ưu tiên quả mọng nước, ngọt thanh tự nhiên.',
+        reviews: []
+      },
+      {
+        id: 'mix-dac-biet-theo-mua',
+        name: 'Mix đặc biệt theo mùa',
+        segment: 'cao-cap',
+        basePrice: 39000,
+        emoji: '✨',
+        description: 'Công thức phối vị trái cây tươi theo mùa tại Trà Vinh, đóng gói chỉn chu.',
+        recipeNote: 'Trái cây theo mùa tuyển chọn • Định lượng chuẩn 500/700ml',
+        brewTip: 'Điều chỉnh tỷ lệ theo độ ngọt thực tế của trái cây theo mùa.',
+        reviews: []
+      }
+    ];
+
+    let activeSegment = 'all';
+    let searchQuery = '';
+    let sortMode = 'default';
+    let cart = [];
+    let currentOrderCode = generateRandomOrderCode();
+    let activeDetailItemId = null;
+    let pendingReviewImageDataUrl = '';
+    let appliedPromoCode = '';
+    let orderNoteText = '';
+    let paymentMethod = 'vietqr';
+    let pendingBuyNowSelection = null;
+    let pendingRegisterLocation = null;
+    let activePersonalTab = 'info';
+    let addressGeocodeTimer = null;
+    let addressLookupSeq = 0;
+    let isDetectingGpsNow = false;
+
+    let shippingState = {
+      mode: 'pickup',
+      fee: 0,
+      distanceKm: 0,
+      addressText: 'Nhận trực tiếp tại quầy Nước Ép Jixi Trà Vinh',
+      zoneLabel: 'Nhận tại quầy'
+    };
+
+    const registeredUsers = [
+      {
+        name: 'Khách quen Jixi',
+        contact: '0912345678',
+        password: 'jixi',
+        address: 'Trung tâm TP. Trà Vinh',
+        points: 12,
+        vouchers: [...DEFAULT_USER_VOUCHERS],
+        orders: [
+          {
+            code: 'Jixi - 2108',
+            total: 36000,
+            method: 'VietQR',
+            summary: '2x Nước ép dưa hấu [M], 1x Nước ép thơm (dứa) [M]',
+            note: 'Ít đá',
+            items: [
+              { itemId: 'dua-hau', sizeCode: 'M', sweetness: 'Chuẩn vị', ice: 'Ít đá', qty: 2 },
+              { itemId: 'thom', sizeCode: 'M', sweetness: 'Chuẩn vị', ice: 'Đá chuẩn', qty: 1 }
+            ]
+          }
+        ]
+      }
+    ];
+    let currentUser = null;
+
+    function getUserAvailableVouchers(user = currentUser) {
+      if (user) {
+        if (!Array.isArray(user.vouchers)) {
+          user.vouchers = [...DEFAULT_USER_VOUCHERS];
+        }
+        return user.vouchers;
+      }
+      return DEFAULT_USER_VOUCHERS.filter((code) => !guestUsedVouchers.includes(code));
+    }
+
+    function hasVoucherAvailable(code, user = currentUser) {
+      const upper = String(code || '').trim().toUpperCase();
+      if (!upper) return false;
+      if (PROMO_CODES[upper] && PROMO_CODES[upper].isRedeemedReward) {
+        return true;
+      }
+      if (user) {
+        return getUserAvailableVouchers(user).includes(upper);
+      }
+      if (DEFAULT_USER_VOUCHERS.includes(upper)) {
+        return !guestUsedVouchers.includes(upper);
+      }
+      return Boolean(PROMO_CODES[upper]);
+    }
+
+    function consumeVoucherAfterOrder(code, user = currentUser) {
+      const upper = String(code || '').trim().toUpperCase();
+      if (!upper) return;
+      if (PROMO_CODES[upper] && PROMO_CODES[upper].isRedeemedReward) {
+        delete PROMO_CODES[upper];
+        return;
+      }
+      if (user) {
+        user.vouchers = getUserAvailableVouchers(user).filter((c) => c !== upper);
+      } else if (DEFAULT_USER_VOUCHERS.includes(upper) && !guestUsedVouchers.includes(upper)) {
+        guestUsedVouchers.push(upper);
+      }
+    }
+
+    function formatVND(amount) {
+      return `${Math.max(0, Math.round(Number(amount) || 0)).toLocaleString('vi-VN')}đ`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function normalizeAddressText(str) {
+      return String(str || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .replace(/Đ/g, 'D')
+        .toLowerCase()
+        .replace(/[^a-z0-9\s,./@=-]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function matchLocalAreaCoord(query) {
+      const norm = normalizeAddressText(query);
+      if (!norm) return null;
+      for (const area of TRA_VINH_AREA_COORDS) {
+        if (area.keys.some((k) => norm.includes(k))) {
+          return area;
+        }
+      }
+      return null;
+    }
+
+    function extractCoordsFromText(text) {
+      const raw = String(text || '');
+      const atMatch = raw.match(/@(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)/);
+      if (atMatch) {
+        return { lat: parseFloat(atMatch[1]), lng: parseFloat(atMatch[2]) };
+      }
+      const qMatch = raw.match(/[?&](?:q|query|ll|destination)=(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)/);
+      if (qMatch) {
+        return { lat: parseFloat(qMatch[1]), lng: parseFloat(qMatch[2]) };
+      }
+      const pairMatch = raw.match(/\b([1-2]\d(?:\.\d+)?)\s*,\s*(10\d(?:\.\d+)?)\b/);
+      if (pairMatch) {
+        return { lat: parseFloat(pairMatch[1]), lng: parseFloat(pairMatch[2]) };
+      }
+      return null;
+    }
+
+    function updateGoogleMapsLink(queryText) {
+      const linkEl = document.getElementById('googleMapsOpenLink');
+      if (!linkEl) return;
+      const cleanQ = String(queryText || '').trim();
+      const targetQuery = cleanQ ? `${cleanQ}, Long Đức, Vĩnh Long, Việt Nam` : JIXI_ORIGIN.address;
+      linkEl.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(targetQuery)}`;
+    }
+
+    function generateRandomOrderCode() {
+      return String(Math.floor(1000 + Math.random() * 9000));
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const el = document.getElementById('toastMessage');
+      if (!el) return;
+      el.textContent = message;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+      }, 2600);
+    }
+
+    function scrollToTopPage() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setActiveMobileNav('home');
+    }
+
+    function triggerMobileLocationFlow() {
+      setActiveMobileNav('location');
+      detectUserLocation({ fromMobileBar: true });
+    }
+
+    function setActiveMobileNav(tabName) {
+      const navMap = {
+        home: document.getElementById('mobileNavHome'),
+        location: document.getElementById('mobileNavLocation'),
+        cart: document.getElementById('mobileNavCart'),
+        orders: document.getElementById('mobileNavOrders'),
+        account: document.getElementById('mobileNavAccount')
+      };
+      Object.entries(navMap).forEach(([key, el]) => {
+        if (!el) return;
+        el.className =
+          key === tabName
+            ? 'relative flex flex-col items-center justify-center py-1.5 px-0.5 rounded-2xl text-orange-600 bg-orange-50/90 font-bold text-[10px] transition-colors'
+            : 'relative flex flex-col items-center justify-center py-1.5 px-0.5 rounded-2xl text-slate-600 hover:text-orange-600 font-semibold text-[10px] transition-colors';
+      });
+    }
+
+    function openPurchasedOrdersFromMobile() {
+      setActiveMobileNav('orders');
+      if (!currentUser) {
+        showToast('Hãy đăng nhập để xem Đơn đã mua & điểm tích lũy nhé!');
+        openAuthModal('login');
+        return;
+      }
+      activePersonalTab = 'orders';
+      openAuthModal('login');
+      switchPersonalTab('orders');
+    }
+
+    function copyTextValue(text, successMsg) {
+      const val = String(text || '');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(() => showToast(successMsg || 'Đã sao chép')).catch(() => fallbackCopy(val, successMsg));
+      } else {
+        fallbackCopy(val, successMsg);
+      }
+    }
+
+    function fallbackCopy(val, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = val;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || 'Đã sao chép');
+      } catch (err) {
+        showToast('Không thể sao chép tự động');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copyCurrentAccountNumber() {
+      const bankSelect = document.getElementById('bankBinSelect');
+      const bin = (bankSelect && bankSelect.value) || '970424';
+      const acc = (BANK_ACCOUNTS[bin] && BANK_ACCOUNTS[bin].accountNo) || '0915030496';
+      copyTextValue(acc, `Đã sao chép STK ${acc}`);
+    }
+
+    function copyCurrentTransferNote() {
+      copyTextValue(`Jixi - ${currentOrderCode}`, 'Đã sao chép nội dung chuyển khoản');
+    }
+
+    function getUnitPrice(item, sizeCode = 'M') {
+      const sz = SIZE_CONFIG[sizeCode] || SIZE_CONFIG.M;
+      return item.basePrice + sz.extraPrice;
+    }
+
+    // =========================================================================
+    // 2. BỘ LỌC, TÌM KIẾM & HIỂN THỊ THỰC ĐƠN
+    // =========================================================================
+    function selectSegmentFilter(segment) {
+      activeSegment = segment || 'all';
+      document.querySelectorAll('.segment-btn').forEach((btn) => {
+        const isActive = btn.getAttribute('data-segment') === activeSegment;
+        btn.className = isActive
+          ? 'segment-btn px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs font-bold bg-orange-500 text-white transition-colors'
+          : 'segment-btn px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-orange-50 transition-colors';
+      });
+      renderMenu();
+    }
+
+    function onSearchInput(val) {
+      searchQuery = String(val || '').trim().toLowerCase();
+      renderMenu();
+    }
+
+    function onSortChange(val) {
+      sortMode = val || 'default';
+      renderMenu();
+    }
+
+    function resetFilters() {
+      searchQuery = '';
+      sortMode = 'default';
+      const searchEl = document.getElementById('menuSearchInput');
+      const sortEl = document.getElementById('menuSortSelect');
+      if (searchEl) searchEl.value = '';
+      if (sortEl) sortEl.value = 'default';
+      selectSegmentFilter('all');
+    }
+
+    function getFilteredMenuItems() {
+      let list = MENU_ITEMS.filter((item) => {
+        const matchSeg = activeSegment === 'all' || item.segment === activeSegment;
+        const matchQuery =
+          !searchQuery ||
+          item.name.toLowerCase().includes(searchQuery) ||
+          item.description.toLowerCase().includes(searchQuery);
+        return matchSeg && matchQuery;
+      });
+
+      if (sortMode === 'price-asc') {
+        list = [...list].sort((a, b) => a.basePrice - b.basePrice);
+      } else if (sortMode === 'price-desc') {
+        list = [...list].sort((a, b) => b.basePrice - a.basePrice);
+      }
+      return list;
+    }
+
+    function getAverageRatingText(item) {
+      if (!item.reviews || item.reviews.length === 0) {
+        return '5.0 ★ (Mới)';
+      }
+      const sum = item.reviews.reduce((acc, r) => acc + Number(r.rating || 5), 0);
+      const avg = (sum / item.reviews.length).toFixed(1);
+      return `${avg} ★ (${item.reviews.length})`;
+    }
+
+    function onCardSizeChange(itemId) {
+      const item = MENU_ITEMS.find((m) => m.id === itemId);
+      const sizeSelect = document.getElementById(`card-size-${itemId}`);
+      const qtyEl = document.getElementById(`card-qty-${itemId}`);
+      const priceEl = document.getElementById(`card-price-${itemId}`);
+      const volNoteEl = document.getElementById(`card-vol-note-${itemId}`);
+      if (!item || !sizeSelect || !priceEl) return;
+
+      const sz = SIZE_CONFIG[sizeSelect.value] || SIZE_CONFIG.M;
+      const qty = Math.max(1, parseInt(qtyEl ? qtyEl.textContent : '1', 10) || 1);
+      priceEl.textContent = formatVND(getUnitPrice(item, sz.code) * qty);
+      if (volNoteEl) {
+        volNoteEl.textContent =
+          sz.code === 'L'
+            ? 'Size L: ly lớn 700ml (+4.000đ)'
+            : 'Size M: ly chuẩn 500ml • Size L: 700ml';
+      }
+    }
+
+    function changeCardQty(itemId, delta) {
+      const qtyEl = document.getElementById(`card-qty-${itemId}`);
+      if (!qtyEl) return;
+      const current = Math.max(1, parseInt(qtyEl.textContent, 10) || 1);
+      const next = Math.max(1, Math.min(99, current + delta));
+      qtyEl.textContent = String(next);
+      onCardSizeChange(itemId);
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById('menuGrid');
+      const emptyState = document.getElementById('emptyMenuState');
+      const countEl = document.getElementById('menuResultCount');
+      if (!grid) return;
+
+      const items = getFilteredMenuItems();
+      if (countEl) countEl.textContent = `${items.length} món`;
+
+      if (items.length === 0) {
+        grid.innerHTML = '';
+        if (emptyState) emptyState.classList.remove('hidden');
+        return;
+      }
+
+      if (emptyState) emptyState.classList.add('hidden');
+
+      grid.innerHTML = items
+        .map((item) => {
+          const segMeta = SEGMENT_META[item.segment] || { label: 'Nước ép', badgeClass: 'bg-slate-100 text-slate-700' };
+          return `
+            <article class="bg-white rounded-3xl p-3.5 sm:p-4 border border-orange-100 shadow-card card-lift flex flex-col justify-between space-y-3">
+              <div class="space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <button
+                    type="button"
+                    onclick="openProductDetailModal('${item.id}')"
+                    class="flex items-center gap-2.5 sm:gap-3 text-left group min-w-0"
+                  >
+                    <span class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-orange-50 group-hover:bg-orange-100 flex items-center justify-center text-xl sm:text-2xl shrink-0 transition-colors">
+                      ${item.emoji}
+                    </span>
+                    <div class="min-w-0">
+                      <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold ${segMeta.badgeClass}">${segMeta.label}</span>
+                      <h3 class="font-extrabold text-sm text-slate-900 group-hover:text-orange-600 transition-colors truncate mt-0.5">${escapeHtml(item.name)}</h3>
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    onclick="openProductDetailModal('${item.id}')"
+                    class="text-[11px] font-bold text-amber-600 bg-amber-50 px-2 py-1 rounded-xl shrink-0 hover:bg-amber-100 transition-colors"
+                    title="Xem chi tiết & đánh giá"
+                  >
+                    ${getAverageRatingText(item)}
+                  </button>
+                </div>
+
+                <p class="text-xs text-slate-600 leading-relaxed line-clamp-2">${escapeHtml(item.description)}</p>
+              </div>
+
+              <div class="pt-2 border-t border-slate-100 space-y-2.5">
+                <div class="flex items-baseline justify-between">
+                  <span class="text-[11px] font-semibold text-slate-500">Giá ly:</span>
+                  <span id="card-price-${item.id}" class="text-base sm:text-lg font-extrabold text-orange-600">${formatVND(item.basePrice)}</span>
+                </div>
+
+                <div class="space-y-1">
+                  <div class="grid grid-cols-2 gap-2 text-xs">
+                    <div>
+                      <label for="card-size-${item.id}" class="block text-[11px] font-semibold text-slate-500 mb-1">Size ly</label>
+                      <select
+                        id="card-size-${item.id}"
+                        onchange="onCardSizeChange('${item.id}')"
+                        class="w-full px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-800 outline-none focus:border-orange-400"
+                      >
+                        <option value="M">Size M (500ml)</option>
+                        <option value="L">Size L (700ml) +4k</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label for="card-sweet-${item.id}" class="block text-[11px] font-semibold text-slate-500 mb-1">Độ ngọt</label>
+                      <select
+                        id="card-sweet-${item.id}"
+                        class="w-full px-2.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 outline-none focus:border-orange-400"
+                      >
+                        <option value="Chuẩn vị">Chuẩn vị</option>
+                        <option value="Ít ngọt">Ít ngọt</option>
+                        <option value="Không thêm đường">Không đường</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 pt-1">
+                    <span class="text-[11px] font-semibold text-slate-500">Số lượng mua:</span>
+                    <div class="inline-flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-1.5 py-1">
+                      <button
+                        type="button"
+                        onclick="changeCardQty('${item.id}', -1)"
+                        class="w-7 h-7 rounded-lg bg-white border border-slate-200 font-bold text-xs text-slate-700 hover:bg-orange-50 flex items-center justify-center"
+                        aria-label="Giảm số lượng"
+                      >
+                        -
+                      </button>
+                      <span id="card-qty-${item.id}" class="w-5 text-center text-xs font-extrabold text-slate-900">1</span>
+                      <button
+                        type="button"
+                        onclick="changeCardQty('${item.id}', 1)"
+                        class="w-7 h-7 rounded-lg bg-white border border-slate-200 font-bold text-xs text-slate-700 hover:bg-orange-50 flex items-center justify-center"
+                        aria-label="Tăng số lượng"
+                      >
+                        +
+                      </button>
+                    </div>
+                  </div>
+                  <p id="card-vol-note-${item.id}" class="text-[11px] text-slate-400">Size M: ly chuẩn 500ml • Size L: 700ml</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 pt-0.5">
+                  <button
+                    type="button"
+                    onclick="addFromCard('${item.id}', false)"
+                    class="py-2.5 px-3 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 font-bold text-xs transition-colors"
+                  >
+                    + Giỏ hàng
+                  </button>
+                  <button
+                    type="button"
+                    onclick="addFromCard('${item.id}', true)"
+                    class="py-2.5 px-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs shadow-2xs transition-colors"
+                  >
+                    Mua ngay
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function addFromCard(itemId, buyNow) {
+      const sizeEl = document.getElementById(`card-size-${itemId}`);
+      const sweetEl = document.getElementById(`card-sweet-${itemId}`);
+      const qtyEl = document.getElementById(`card-qty-${itemId}`);
+      const size = sizeEl ? sizeEl.value : 'M';
+      const sweetness = sweetEl ? sweetEl.value : 'Chuẩn vị';
+      const qty = Math.max(1, parseInt(qtyEl ? qtyEl.textContent : '1', 10) || 1);
+      if (buyNow) {
+        openBuyNowChoiceModal({ itemId, sizeCode: size, sweetness, ice: 'Đá chuẩn', qty });
+        return;
+      }
+      addItemToCart(itemId, size, sweetness, 'Đá chuẩn', false, qty);
+    }
+
+    function openBuyNowChoiceModal(selection) {
+      pendingBuyNowSelection = {
+        ...selection,
+        qty: Math.max(1, parseInt(selection.qty, 10) || 1)
+      };
+      updateBuyNowChoiceModalUI();
+      const modal = document.getElementById('buyNowPaymentChoiceModal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function updateBuyNowChoiceModalUI() {
+      if (!pendingBuyNowSelection) return;
+      const item = MENU_ITEMS.find((m) => m.id === pendingBuyNowSelection.itemId);
+      const sz = SIZE_CONFIG[pendingBuyNowSelection.sizeCode] || SIZE_CONFIG.M;
+      const qty = Math.max(1, parseInt(pendingBuyNowSelection.qty, 10) || 1);
+      const unitPrice = item ? getUnitPrice(item, sz.code) : 0;
+      const labelEl = document.getElementById('buyNowChoiceItemLabel');
+      const qtyEl = document.getElementById('buyNowQtyValue');
+      const hintEl = document.getElementById('buyNowUnitPriceHint');
+
+      if (qtyEl) qtyEl.textContent = String(qty);
+      if (hintEl) {
+        hintEl.textContent = `${formatVND(unitPrice)} / ly • Tạm tính: ${formatVND(unitPrice * qty)}`;
+      }
+      if (item && labelEl) {
+        labelEl.textContent = `${qty}x ${item.name} • ${sz.label} • ${pendingBuyNowSelection.sweetness}`;
+      }
+    }
+
+    function changeBuyNowQty(delta) {
+      if (!pendingBuyNowSelection) return;
+      const current = Math.max(1, parseInt(pendingBuyNowSelection.qty, 10) || 1);
+      pendingBuyNowSelection.qty = Math.max(1, Math.min(99, current + delta));
+      updateBuyNowChoiceModalUI();
+    }
+
+    function closeBuyNowChoiceModal() {
+      pendingBuyNowSelection = null;
+      const modal = document.getElementById('buyNowPaymentChoiceModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function confirmBuyNowPaymentMethod(method) {
+      if (!pendingBuyNowSelection) return;
+      const sel = pendingBuyNowSelection;
+      const chosenMethod = method === 'cod' ? 'cod' : 'vietqr';
+      const qty = Math.max(1, Number(sel.qty) || 1);
+      closeBuyNowChoiceModal();
+      paymentMethod = chosenMethod;
+      addItemToCart(sel.itemId, sel.sizeCode, sel.sweetness, sel.ice, false, qty);
+      openPaymentModal();
+    }
+
+    // =========================================================================
+    // 3. ĐỊNH VỊ GOOGLE MAPS / GPS & TÍNH PHÍ GIAO HÀNG
+    // =========================================================================
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const toRad = (deg) => (deg * Math.PI) / 180;
+      const R = 6371;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return R * c;
+    }
+
+    function calculateShippingByKm(km) {
+      const d = Math.max(0, Number(km) || 0);
+      if (d <= 1) return 0;
+      return Math.ceil(d - 1) * 3000;
+    }
+
+    function evaluateFreeShipByQtyAndKm(totalQty, km) {
+      const qty = Math.max(0, Number(totalQty) || 0);
+      const d = Math.max(0, Number(km) || 0);
+      if (qty >= 5 && d >= 10 && d <= 15) {
+        return { isFree: true, reason: 'Free ship (≥ 5 ly, 10km–15km)' };
+      }
+      if (qty >= 3 && d > 0 && d < 5) {
+        return { isFree: true, reason: 'Free ship (≥ 3 ly, < 5km)' };
+      }
+      if (qty >= 3 && d > 5) {
+        return { isFree: true, reason: 'Free ship (≥ 3 ly, > 5km)' };
+      }
+      return { isFree: false, reason: '' };
+    }
+
+    function getLocationFreeShipAdvice(totalQty, km) {
+      const qty = Math.max(0, Number(totalQty) || 0);
+      const d = Math.max(0, Number(km) || 0);
+
+      if (d <= 0.1) {
+        return '📍 Đang chọn nhận tại quầy (0.0 km) — miễn phí ship 0đ.';
+      }
+      if (d >= 10 && d <= 15) {
+        if (qty >= 5) return `🎉 Vị trí ${d.toFixed(1)} km đã đạt miễn ship cho đơn ≥ 5 ly (đang có ${qty} ly).`;
+        return `💡 Vị trí ${d.toFixed(1)} km: thêm ${Math.max(1, 5 - qty)} ly (đủ 5 ly) để được miễn phí ship tuyến 10–15km!`;
+      }
+      if (d < 5) {
+        if (qty >= 3) return `🎉 Vị trí ${d.toFixed(1)} km đã miễn ship cho đơn ≥ 3 ly (đang có ${qty} ly).`;
+        return `💡 Vị trí ${d.toFixed(1)} km: mua thêm ${Math.max(1, 3 - qty)} ly (đủ 3 ly) để được miễn phí ship!`;
+      }
+      if (d > 5 && d < 10) {
+        if (qty >= 3) return `🎉 Vị trí ${d.toFixed(1)} km đã miễn ship cho đơn ≥ 3 ly (đang có ${qty} ly).`;
+        return `💡 Vị trí ${d.toFixed(1)} km: mua thêm ${Math.max(1, 3 - qty)} ly (đủ 3 ly) để miễn ship tuyến > 5km!`;
+      }
+      return `💡 Vị trí ${d.toFixed(1)} km: bạn có thể dùng mã FREESHIP để miễn phí ship ngay.`;
+    }
+
+    function updateShippingUI() {
+      const totalQty = cart.reduce((sum, entry) => sum + (Number(entry.qty) || 0), 0);
+      const rawFee = calculateShippingByKm(shippingState.distanceKm);
+      const freeShipCheck = evaluateFreeShipByQtyAndKm(totalQty, shippingState.distanceKm);
+      const effectiveFee = freeShipCheck.isFree ? 0 : rawFee;
+      const badge = document.getElementById('shippingFeeBadge');
+      const statusEl = document.getElementById('shippingStatusText');
+      const distEl = document.getElementById('shippingDistanceText');
+      const hintEl = document.getElementById('freeShipTierHint');
+      const mobileLocLabel = document.getElementById('mobileNavLocationLabel');
+
+      if (mobileLocLabel) {
+        mobileLocLabel.textContent =
+          shippingState.distanceKm > 0 ? `${shippingState.distanceKm.toFixed(1)}km` : 'Định vị';
+      }
+
+      if (badge) {
+        if (freeShipCheck.isFree && rawFee > 0) {
+          badge.textContent = `0đ (${freeShipCheck.reason})`;
+        } else {
+          badge.textContent = effectiveFee === 0 ? '0đ (Miễn phí / Quầy)' : `${formatVND(effectiveFee)} ship`;
+        }
+      }
+      if (statusEl) {
+        statusEl.textContent = shippingState.addressText;
+      }
+      if (distEl) {
+        distEl.textContent = `${shippingState.distanceKm.toFixed(1)} km`;
+      }
+      if (hintEl) {
+        hintEl.textContent = getLocationFreeShipAdvice(totalQty, shippingState.distanceKm);
+      }
+      renderCart();
+    }
+
+    function onShippingZoneChange() {
+      const select = document.getElementById('shippingZoneSelect');
+      const customBox = document.getElementById('customDistanceBox');
+      if (!select) return;
+
+      const mode = select.value;
+      if (customBox) {
+        customBox.classList.toggle('hidden', mode !== 'custom');
+      }
+
+      if (mode === 'pickup') {
+        shippingState = {
+          mode: 'pickup',
+          fee: 0,
+          distanceKm: 0,
+          addressText: `Nhận trực tiếp tại ${JIXI_ORIGIN.address}`,
+          zoneLabel: 'Nhận tại quầy'
+        };
+      } else if (mode === 'center') {
+        shippingState = {
+          mode: 'center',
+          fee: 5000,
+          distanceKm: 2.0,
+          addressText: 'Giao khu vực Long Đức & lân cận (≤ 2km)',
+          zoneLabel: 'Long Đức ≤ 2km'
+        };
+      } else if (mode === 'aobaom') {
+        shippingState = {
+          mode: 'aobaom',
+          fee: 10000,
+          distanceKm: 4.5,
+          addressText: 'Giao khu vực Ao Bà Om / KCN Long Đức',
+          zoneLabel: 'Ao Bà Om / Lân cận'
+        };
+      } else if (mode === 'custom') {
+        const addrInput = document.getElementById('customAddressInput');
+        if (addrInput && addrInput.value.trim()) {
+          lookupCustomAddressDistance(false);
+        } else {
+          onCustomKmInput();
+        }
+        return;
+      }
+
+      updateShippingUI();
+    }
+
+    function onCustomAddressInput() {
+      const addrInput = document.getElementById('customAddressInput');
+      const rawVal = addrInput ? addrInput.value.trim() : '';
+      updateGoogleMapsLink(rawVal);
+
+      clearTimeout(addressGeocodeTimer);
+      if (!rawVal) {
+        const hintEl = document.getElementById('customAddressLookupHint');
+        if (hintEl) {
+          hintEl.textContent = 'Nhập địa điểm tại Trà Vinh (như Châu Thành, Càng Long, Tiểu Cần...) hoặc dán tọa độ / link Google Maps để tự tính khoảng cách.';
+        }
+        return;
+      }
+
+      const coords = extractCoordsFromText(rawVal);
+      if (coords) {
+        applyCoordinateDistance(coords.lat, coords.lng, rawVal, 'Google Maps');
+        return;
+      }
+
+      const localMatch = matchLocalAreaCoord(rawVal);
+      if (localMatch) {
+        applyCoordinateDistance(localMatch.lat, localMatch.lng, `${rawVal} (${localMatch.label})`, 'Khu vực Trà Vinh');
+      }
+
+      addressGeocodeTimer = setTimeout(() => {
+        lookupCustomAddressDistance(false);
+      }, 650);
+    }
+
+    function applyCoordinateDistance(lat, lng, labelText, sourceLabel = 'Google Maps') {
+      if (Number.isNaN(lat) || Number.isNaN(lng)) return;
+      const rawDist = haversineKm(JIXI_ORIGIN.lat, JIXI_ORIGIN.lng, lat, lng);
+      const roadDist = Number(Math.max(0.5, rawDist * 1.25).toFixed(1));
+      const fee = calculateShippingByKm(roadDist);
+      const kmInput = document.getElementById('customKmInput');
+      const hintEl = document.getElementById('customAddressLookupHint');
+
+      if (kmInput) kmInput.value = String(roadDist);
+      shippingState = {
+        mode: 'custom',
+        fee,
+        distanceKm: roadDist,
+        addressText: `Giao tới ${labelText} (~${roadDist.toFixed(1)} km)`,
+        zoneLabel: `${sourceLabel} ${roadDist.toFixed(1)}km`
+      };
+      if (hintEl) {
+        hintEl.textContent = `✓ Đã tính khoảng cách từ Quầy Jixi Trà Vinh đến "${labelText}": ~${roadDist.toFixed(1)} km (${formatVND(fee)}).`;
+      }
+      updateShippingUI();
+    }
+
+    async function lookupCustomAddressDistance(showFeedbackToast = true) {
+      const addrInput = document.getElementById('customAddressInput');
+      const hintEl = document.getElementById('customAddressLookupHint');
+      const btn = document.getElementById('btnCalcAddressDist');
+      const rawAddress = addrInput ? addrInput.value.trim() : '';
+
+      if (!rawAddress) {
+        onCustomKmInput();
+        return;
+      }
+
+      updateGoogleMapsLink(rawAddress);
+      const directCoords = extractCoordsFromText(rawAddress);
+      if (directCoords) {
+        applyCoordinateDistance(directCoords.lat, directCoords.lng, rawAddress, 'Google Maps');
+        if (showFeedbackToast) showToast(`Đã tính khoảng cách từ tọa độ Google Maps!`);
+        return;
+      }
+
+      const seq = ++addressLookupSeq;
+      if (btn) btn.textContent = '...';
+      if (hintEl) hintEl.textContent = `Đang tra cứu vị trí "${rawAddress}"...`;
+
+      const normAddr = normalizeAddressText(rawAddress);
+      const searchQueryStr = normAddr.includes('vinh long') || normAddr.includes('tra vinh')
+        ? `${rawAddress}, Việt Nam`
+        : `${rawAddress}, Long Đức, Vĩnh Long, Việt Nam`;
+
+      try {
+        const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=vn&q=${encodeURIComponent(searchQueryStr)}`;
+        const resp = await fetch(url);
+        if (resp.ok && seq === addressLookupSeq) {
+          const data = await resp.json();
+          if (Array.isArray(data) && data.length > 0) {
+            const lat = parseFloat(data[0].lat);
+            const lon = parseFloat(data[0].lon);
+            const shortName = String(data[0].display_name || rawAddress).split(',').slice(0, 3).join(', ').trim();
+            applyCoordinateDistance(lat, lon, shortName, 'Bản đồ');
+            if (btn) btn.textContent = 'Tính km';
+            if (showFeedbackToast) {
+              showToast(`Đã xác định khoảng cách tới ${shortName}!`);
+            }
+            return;
+          }
+        }
+      } catch (_) {
+        // Dự phòng tọa độ khu vực Long Đức / Vĩnh Long nếu mất mạng hoặc bị chặn geocode
+      }
+
+      if (btn) btn.textContent = 'Tính km';
+      if (seq !== addressLookupSeq) return;
+
+      const localArea = matchLocalAreaCoord(rawAddress);
+      if (localArea) {
+        applyCoordinateDistance(localArea.lat, localArea.lng, `${rawAddress} (${localArea.label})`, 'Vĩnh Long');
+        if (showFeedbackToast) {
+          showToast(`Đã ước tính khoảng cách tới ${localArea.label}!`);
+        }
+      } else if (hintEl) {
+        hintEl.textContent = 'Chưa tìm thấy địa chỉ chính xác, bạn có thể nhập số km trực tiếp hoặc bấm mở Google Maps để xem.';
+      }
+    }
+
+    function onCustomKmInput() {
+      const inputEl = document.getElementById('customKmInput');
+      const addrInput = document.getElementById('customAddressInput');
+      const addrVal = addrInput ? addrInput.value.trim() : '';
+      const rawKm = Math.max(0, Math.min(100, parseFloat(inputEl ? inputEl.value : '0') || 0));
+      const fee = calculateShippingByKm(rawKm);
+      shippingState = {
+        mode: 'custom',
+        fee,
+        distanceKm: rawKm,
+        addressText:
+          rawKm === 0
+            ? `Nhận trực tiếp tại ${JIXI_ORIGIN.address}`
+            : addrVal
+              ? `Giao tới ${addrVal} (~${rawKm.toFixed(1)} km)`
+              : `Giao cách quầy ~${rawKm.toFixed(1)} km`,
+        zoneLabel: rawKm === 0 ? 'Nhận tại quầy' : `Tùy chỉnh ${rawKm.toFixed(1)}km`
+      };
+      updateShippingUI();
+    }
+
+    function setFulfillmentMode(fulfillment) {
+      if (fulfillment === 'pickup') {
+        shippingState = {
+          mode: 'pickup',
+          fee: 0,
+          distanceKm: 0,
+          addressText: `Nhận trực tiếp tại ${JIXI_ORIGIN.address}`,
+          zoneLabel: 'Nhận tại quầy'
+        };
+        const zoneSelect = document.getElementById('shippingZoneSelect');
+        const customBox = document.getElementById('customDistanceBox');
+        if (zoneSelect) zoneSelect.value = 'pickup';
+        if (customBox) customBox.classList.add('hidden');
+        updateShippingUI();
+        showToast('Đã chọn Nhận trực tiếp tại quầy (0đ ship)');
+      } else {
+        if (shippingState.mode === 'pickup') {
+          shippingState = {
+            mode: 'center',
+            fee: 5000,
+            distanceKm: 2.0,
+            addressText: 'Giao nội ô TP. Trà Vinh (≤ 2km)',
+            zoneLabel: 'Nội ô ≤ 2km'
+          };
+          const zoneSelect = document.getElementById('shippingZoneSelect');
+          if (zoneSelect) zoneSelect.value = 'center';
+          updateShippingUI();
+        }
+        showToast('Đang bật chế độ Giao tận nơi');
+      }
+      syncFulfillmentButtonsUI();
+    }
+
+    function syncFulfillmentButtonsUI() {
+      const pickupBtn = document.getElementById('codFulfillmentPickupBtn');
+      const deliveryBtn = document.getElementById('codFulfillmentDeliveryBtn');
+      const isPickup = shippingState.mode === 'pickup';
+      if (pickupBtn) {
+        pickupBtn.className = isPickup
+          ? 'py-2 px-2.5 rounded-xl text-xs font-extrabold bg-orange-500 text-white shadow-2xs transition-all'
+          : 'py-2 px-2.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition-all';
+      }
+      if (deliveryBtn) {
+        deliveryBtn.className = !isPickup
+          ? 'py-2 px-2.5 rounded-xl text-xs font-extrabold bg-slate-900 text-white shadow-2xs transition-all'
+          : 'py-2 px-2.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition-all';
+      }
+      if (document.getElementById('vietQrModal') && !document.getElementById('vietQrModal').classList.contains('hidden')) {
+        refreshVietQrCode();
+      }
+    }
+
+    function getGeolocationErrorMessage(err) {
+      if (!err) return 'Không lấy được vị trí GPS trên điện thoại, bạn hãy thử lại nhé.';
+      if (err.code === 1) {
+        return 'Quyền vị trí GPS đang bị chặn. Hãy bật Vị trí & cấp quyền cho trình duyệt trên điện thoại.';
+      }
+      if (err.code === 2) {
+        return 'Không dò được tín hiệu GPS/vị trí lúc này. Hãy bật GPS (Location) trên điện thoại và thử lại.';
+      }
+      if (err.code === 3) {
+        return 'Lấy vị trí GPS quá thời gian chờ. Hãy ra khu vực thoáng hơn hoặc bấm lại nút Định vị.';
+      }
+      return 'Không thể lấy vị trí GPS lúc này, bạn hãy kiểm tra GPS trên điện thoại.';
+    }
+
+    async function reverseGeocodeCoords(latitude, longitude) {
+      try {
+        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timer = controller ? setTimeout(() => controller.abort(), 4500) : null;
+        const resp = await fetch(
+          `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(latitude)}&lon=${encodeURIComponent(longitude)}&accept-language=vi`,
+          controller ? { signal: controller.signal } : {}
+        );
+        if (timer) clearTimeout(timer);
+        if (resp.ok) {
+          const data = await resp.json();
+          if (data && data.display_name) {
+            return data.display_name.split(',').slice(0, 4).join(', ').trim();
+          }
+        }
+      } catch (_) {
+        // Fallback sang tọa độ GPS khi mất mạng hoặc hết thời gian chờ
+      }
+      return '';
+    }
+
+    async function queryGeolocationPosition() {
+      if (navigator.permissions && typeof navigator.permissions.query === 'function') {
+        try {
+          const perm = await navigator.permissions.query({ name: 'geolocation' });
+          if (perm && perm.state === 'denied') {
+            const deniedErr = new Error('PERMISSION_DENIED');
+            deniedErr.code = 1;
+            throw deniedErr;
+          }
+        } catch (permErr) {
+          if (permErr && permErr.code === 1) throw permErr;
+        }
+      }
+
+      return new Promise((resolve, reject) => {
+        navigator.geolocation.getCurrentPosition(resolve, reject, {
+          enableHighAccuracy: true,
+          timeout: 12000,
+          maximumAge: 15000
+        });
+      });
+    }
+
+    async function detectUserLocation(options = {}) {
+      if (isDetectingGpsNow) {
+        showToast('Đang lấy vị trí GPS trên điện thoại...');
+        return;
+      }
+
+      const btn = document.getElementById('btnDetectGps');
+      const mobileLocLabel = document.getElementById('mobileNavLocationLabel');
+
+      if (!navigator.geolocation) {
+        showToast('Trình duyệt trên điện thoại không hỗ trợ định vị GPS.');
+        if (options.fromMobileBar) {
+          setActiveMobileNav('home');
+        }
+        return;
+      }
+
+      isDetectingGpsNow = true;
+      if (btn) btn.innerHTML = '<span>⏳ Đang lấy GPS...</span>';
+      if (mobileLocLabel) mobileLocLabel.textContent = 'GPS...';
+      showToast('Đang lấy vị trí GPS trên điện thoại...');
+
+      try {
+        const pos = await queryGeolocationPosition();
+        const { latitude, longitude, accuracy } = pos.coords;
+        const rawDist = haversineKm(JIXI_ORIGIN.lat, JIXI_ORIGIN.lng, latitude, longitude);
+        const roadDist = Number(Math.max(0.1, rawDist * 1.25).toFixed(1));
+        const fee = calculateShippingByKm(roadDist);
+        const resolvedAddr = await reverseGeocodeCoords(latitude, longitude);
+        const accText = accuracy && accuracy > 0 ? ` • ±${Math.round(accuracy)}m` : '';
+        const placeLabel = resolvedAddr
+          ? `${resolvedAddr} (~${roadDist.toFixed(1)} km${accText})`
+          : `Vị trí GPS (${latitude.toFixed(5)}, ${longitude.toFixed(5)}) • ~${roadDist.toFixed(1)} km`;
+
+        const linkEl = document.getElementById('googleMapsOpenLink');
+        if (linkEl) {
+          linkEl.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${latitude},${longitude}`)}`;
+        }
+
+        const customKmInput = document.getElementById('customKmInput');
+        if (customKmInput) customKmInput.value = String(roadDist);
+
+        shippingState = {
+          mode: 'gps',
+          fee,
+          distanceKm: roadDist,
+          addressText: placeLabel,
+          zoneLabel: `GPS ${roadDist.toFixed(1)}km`
+        };
+
+        const totalQty = cart.reduce((sum, entry) => sum + (Number(entry.qty) || 0), 0);
+        const freeShipCheck = evaluateFreeShipByQtyAndKm(totalQty, roadDist);
+        const effectiveFee = freeShipCheck.isFree ? 0 : fee;
+
+        updateShippingUI();
+        syncFulfillmentButtonsUI();
+        showToast(`📍 GPS ${roadDist.toFixed(1)} km • Ship ${formatVND(effectiveFee)}${freeShipCheck.isFree ? ' (Free ship)' : ''}`);
+      } catch (err) {
+        const msg = getGeolocationErrorMessage(err);
+        showToast(msg);
+      } finally {
+        isDetectingGpsNow = false;
+        if (btn) btn.innerHTML = '<span>🛰️ Định vị vị trí của tôi</span>';
+        if (mobileLocLabel) {
+          mobileLocLabel.textContent =
+            shippingState.distanceKm > 0 ? `${shippingState.distanceKm.toFixed(1)}km` : 'Định vị';
+        }
+        if (options.fromMobileBar) {
+          setActiveMobileNav('home');
+        }
+      }
+    }
+
+    // =========================================================================
+    // 4. GIỎ HÀNG, MÃ ƯU ĐÃI (DÙNG 1 LẦN / TÀI KHOẢN) & THANH TOÁN
+    // =========================================================================
+    function addItemToCart(itemId, sizeCode = 'M', sweetness = 'Chuẩn vị', ice = 'Đá chuẩn', openQrImmediately = false, quantity = 1) {
+      const item = MENU_ITEMS.find((m) => m.id === itemId);
+      if (!item) return;
+
+      const addQty = Math.max(1, parseInt(quantity, 10) || 1);
+      const sz = SIZE_CONFIG[sizeCode] || SIZE_CONFIG.M;
+      const lineKey = `${item.id}__${sz.code}__${sweetness}__${ice}`;
+      const existing = cart.find((c) => c.lineKey === lineKey);
+
+      if (existing) {
+        existing.qty += addQty;
+      } else {
+        cart.push({
+          lineKey,
+          itemId: item.id,
+          sizeCode: sz.code,
+          sweetness,
+          ice,
+          qty: addQty
+        });
+      }
+
+      renderCart();
+      if (openQrImmediately) {
+        openVietQrModal();
+      } else {
+        showToast(`Đã thêm ${addQty}x ${item.name} [${sz.label}] vào giỏ`);
+      }
+    }
+
+    function changeCartQty(lineKey, delta) {
+      const idx = cart.findIndex((c) => c.lineKey === lineKey);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      renderCart();
+    }
+
+    function removeCartItem(lineKey) {
+      const idx = cart.findIndex((c) => c.lineKey === lineKey);
+      if (idx === -1) return;
+      cart.splice(idx, 1);
+      renderCart();
+      showToast('Đã xóa món khỏi giỏ hàng');
+    }
+
+    function getCartSummary() {
+      let totalQty = 0;
+      let subtotal = 0;
+      const detailedItems = [];
+
+      cart.forEach((entry) => {
+        const item = MENU_ITEMS.find((m) => m.id === entry.itemId);
+        if (!item) return;
+        const sizeInfo = SIZE_CONFIG[entry.sizeCode] || SIZE_CONFIG.M;
+        const unitPrice = getUnitPrice(item, sizeInfo.code);
+        const lineTotal = unitPrice * entry.qty;
+        totalQty += entry.qty;
+        subtotal += lineTotal;
+        detailedItems.push({
+          ...entry,
+          item,
+          sizeInfo,
+          unitPrice,
+          lineTotal
+        });
+      });
+
+      const baseShippingFee = totalQty > 0 ? calculateShippingByKm(shippingState.distanceKm) : 0;
+      const freeShipCheck = evaluateFreeShipByQtyAndKm(totalQty, shippingState.distanceKm);
+      const rawShippingFee = freeShipCheck.isFree ? 0 : baseShippingFee;
+
+      let discount = 0;
+      let shippingFee = rawShippingFee;
+      const promo = appliedPromoCode && hasVoucherAvailable(appliedPromoCode) ? PROMO_CODES[appliedPromoCode] : null;
+
+      if (totalQty > 0 && promo) {
+        if (promo.type === 'freeship') {
+          discount = rawShippingFee;
+          shippingFee = 0;
+        } else if (promo.type === 'fixed' && subtotal >= (promo.minSubtotal || 0)) {
+          discount = Math.min(promo.value, subtotal + rawShippingFee);
+        }
+      }
+
+      const grandTotal = Math.max(0, subtotal + rawShippingFee - discount);
+      return {
+        totalQty,
+        subtotal,
+        baseShippingFee,
+        rawShippingFee,
+        freeShipCheck,
+        shippingFee,
+        discount,
+        promo,
+        grandTotal,
+        detailedItems
+      };
+    }
+
+    function quickFillPromo(code) {
+      const upper = String(code || '').trim().toUpperCase();
+      if (upper && !hasVoucherAvailable(upper)) {
+        showToast(`Mã ${upper} đã được sử dụng trên tài khoản này.`);
+        return;
+      }
+      const cartInput = document.getElementById('promoCodeInput');
+      const modalInput = document.getElementById('modalPromoCodeInput');
+      if (cartInput) cartInput.value = upper;
+      if (modalInput) modalInput.value = upper;
+      applyPromoCode(false);
+    }
+
+    function quickApplyModalPromo(code) {
+      const upper = String(code || '').trim().toUpperCase();
+      if (upper && !hasVoucherAvailable(upper)) {
+        showToast(`Mã ${upper} đã được sử dụng trên tài khoản này.`);
+        return;
+      }
+      const modalInput = document.getElementById('modalPromoCodeInput');
+      const cartInput = document.getElementById('promoCodeInput');
+      if (modalInput) modalInput.value = upper;
+      if (cartInput) cartInput.value = upper;
+      applyPromoCode(true);
+    }
+
+    function applyPromoCode(fromModal = false) {
+      const sourceEl = fromModal
+        ? document.getElementById('modalPromoCodeInput')
+        : document.getElementById('promoCodeInput');
+      const rawCode = String(sourceEl ? sourceEl.value : '').trim().toUpperCase();
+      const qrModalEl = document.getElementById('vietQrModal');
+
+      if (!rawCode) {
+        appliedPromoCode = '';
+        renderCart();
+        if (qrModalEl && !qrModalEl.classList.contains('hidden')) refreshVietQrCode();
+        showToast('Đã bỏ mã ưu đãi');
+        return;
+      }
+
+      const promo = PROMO_CODES[rawCode];
+      if (!promo) {
+        showToast('Mã ưu đãi không hợp lệ (thử JIXITV, FREESHIP, COMBO5K)');
+        return;
+      }
+
+      if (!hasVoucherAvailable(promo.code)) {
+        showToast(`Mã ${promo.code} đã được sử dụng hoặc không còn khả dụng.`);
+        return;
+      }
+
+      const { subtotal } = getCartSummary();
+      if (promo.minSubtotal && subtotal < promo.minSubtotal) {
+        showToast(`Mã ${promo.code} áp dụng cho đơn nước từ ${formatVND(promo.minSubtotal)}`);
+        return;
+      }
+
+      appliedPromoCode = promo.code;
+      const cartInput = document.getElementById('promoCodeInput');
+      const modalInput = document.getElementById('modalPromoCodeInput');
+      if (cartInput) cartInput.value = promo.code;
+      if (modalInput) modalInput.value = promo.code;
+
+      renderCart();
+      if (qrModalEl && !qrModalEl.classList.contains('hidden')) {
+        refreshVietQrCode();
+      }
+      showToast(`Đã áp dụng mã ${promo.code}: ${promo.label}`);
+    }
+
+    function onOrderNoteInput(val) {
+      orderNoteText = String(val || '').trim();
+      const billNoteBox = document.getElementById('billOrderNoteBox');
+      const billNoteText = document.getElementById('billOrderNoteText');
+      if (billNoteBox && billNoteText) {
+        if (orderNoteText) {
+          billNoteText.textContent = orderNoteText;
+          billNoteBox.classList.remove('hidden');
+        } else {
+          billNoteText.textContent = '';
+          billNoteBox.classList.add('hidden');
+        }
+      }
+    }
+
+    function renderCart() {
+      const { totalQty, subtotal, baseShippingFee, rawShippingFee, freeShipCheck, discount, promo, grandTotal, detailedItems } = getCartSummary();
+      const badge = document.getElementById('headerCartBadge');
+      const mobileBadge = document.getElementById('mobileCartBadge');
+      if (badge) badge.textContent = String(totalQty);
+      if (mobileBadge) mobileBadge.textContent = String(totalQty);
+
+      const container = document.getElementById('cartItemsContainer');
+      const subtotalEl = document.getElementById('cartSubtotalText');
+      const shipEl = document.getElementById('cartShippingText');
+      const shipReasonEl = document.getElementById('cartFreeShipReason');
+      const shipLabelEl = document.getElementById('cartShipZoneLabel');
+      const discountRow = document.getElementById('cartDiscountRow');
+      const discountCodeEl = document.getElementById('cartAppliedPromoCode');
+      const discountTextEl = document.getElementById('cartDiscountText');
+      const feedbackEl = document.getElementById('promoFeedbackText');
+      const totalEl = document.getElementById('cartGrandTotalText');
+      const qrBtn = document.getElementById('btnProceedVietQr');
+
+      if (subtotalEl) subtotalEl.textContent = formatVND(subtotal);
+      if (shipEl) shipEl.textContent = formatVND(rawShippingFee);
+      if (shipReasonEl) {
+        if (freeShipCheck && freeShipCheck.isFree && baseShippingFee > 0) {
+          shipReasonEl.textContent = `${freeShipCheck.reason} (tiết kiệm ${formatVND(baseShippingFee)})`;
+          shipReasonEl.classList.remove('hidden');
+        } else {
+          shipReasonEl.textContent = '';
+          shipReasonEl.classList.add('hidden');
+        }
+      }
+      if (shipLabelEl) shipLabelEl.textContent = `${shippingState.zoneLabel} • ${shippingState.distanceKm.toFixed(1)}km`;
+
+      const availableDefaultCodes = getUserAvailableVouchers(currentUser);
+      const hintChipsHtml =
+        availableDefaultCodes.length > 0
+          ? availableDefaultCodes
+              .map((code) => `<button type="button" onclick="quickFillPromo('${code}')" class="font-bold text-orange-600 hover:underline">${code}</button>`)
+              .join(' • ')
+          : `<span class="text-slate-400">Đã dùng hết mã mặc định</span>`;
+
+      if (feedbackEl && !promo) {
+        const advice = getLocationFreeShipAdvice(totalQty, shippingState.distanceKm);
+        feedbackEl.innerHTML = `${escapeHtml(advice)} • Mã của bạn: ${hintChipsHtml}`;
+      }
+
+      if (discountRow) {
+        if (discount > 0 && promo) {
+          discountRow.classList.remove('hidden');
+          if (discountCodeEl) discountCodeEl.textContent = promo.code;
+          if (discountTextEl) discountTextEl.textContent = `-${formatVND(discount)}`;
+        } else {
+          discountRow.classList.add('hidden');
+        }
+      }
+
+      if (feedbackEl && promo) {
+        feedbackEl.innerHTML = `Đang áp dụng mã <strong class="text-emerald-700">${escapeHtml(promo.code)}</strong>: ${escapeHtml(promo.label)} • <button type="button" onclick="quickFillPromo('')" class="text-rose-600 font-bold hover:underline">Xóa mã</button>`;
+      }
+
+      if (totalEl) totalEl.textContent = formatVND(grandTotal);
+      if (qrBtn) qrBtn.disabled = totalQty === 0;
+
+      if (!container) return;
+
+      if (detailedItems.length === 0) {
+        container.innerHTML = `<div class="text-center py-10 text-xs text-slate-400">Giỏ hàng đang trống. Chọn nước ép tươi để bắt đầu nhé!</div>`;
+        return;
+      }
+
+      container.innerHTML = detailedItems
+        .map(
+          (row) => `
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-3">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5">
+                  <span>${row.item.emoji}</span>
+                  <h4 class="font-bold text-xs text-slate-900 truncate">${escapeHtml(row.item.name)}</h4>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(row.sizeInfo.label)} • ${escapeHtml(row.sweetness)} • ${escapeHtml(row.ice)}</p>
+                <p class="text-xs font-extrabold text-orange-600 mt-1">${formatVND(row.lineTotal)}</p>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="changeCartQty('${row.lineKey}', -1)" class="w-7 h-7 rounded-lg bg-white border border-slate-200 font-bold text-xs text-slate-700 hover:bg-orange-50">-</button>
+                <span class="w-5 text-center text-xs font-extrabold text-slate-900">${row.qty}</span>
+                <button type="button" onclick="changeCartQty('${row.lineKey}', 1)" class="w-7 h-7 rounded-lg bg-white border border-slate-200 font-bold text-xs text-slate-700 hover:bg-orange-50">+</button>
+                <button
+                  type="button"
+                  onclick="removeCartItem('${row.lineKey}')"
+                  class="w-7 h-7 rounded-lg bg-white hover:bg-rose-50 border border-slate-200 hover:border-rose-200 font-bold text-xs text-slate-500 hover:text-rose-600 transition-colors"
+                  title="Xóa món này"
+                  aria-label="Xóa món này"
+                >
+                  ✕
+                </button>
+              </div>
+            </div>
+          `
+        )
+        .join('');
+    }
+
+    function openCartDrawer() {
+      setActiveMobileNav('cart');
+      document.getElementById('cartDrawerBackdrop').classList.remove('hidden');
+    }
+
+    function closeCartDrawer() {
+      document.getElementById('cartDrawerBackdrop').classList.add('hidden');
+      setActiveMobileNav('home');
+    }
+
+    function setPaymentMethod(method) {
+      paymentMethod = method === 'cod' ? 'cod' : 'vietqr';
+      const tabQr = document.getElementById('methodTabVietQr');
+      const tabCod = document.getElementById('methodTabCod');
+      const qrSection = document.getElementById('vietQrPaymentSection');
+      const codSection = document.getElementById('codPaymentSection');
+      const confirmBtn = document.getElementById('btnConfirmOrderAction');
+      const subtitleEl = document.getElementById('paymentModalSubtitle');
+
+      if (paymentMethod === 'cod') {
+        if (tabCod) tabCod.className = 'py-2 px-2.5 rounded-xl text-xs font-extrabold bg-white text-orange-700 shadow-2xs transition-all flex items-center justify-center gap-1.5';
+        if (tabQr) tabQr.className = 'py-2 px-2.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center gap-1.5';
+        if (qrSection) qrSection.classList.add('hidden');
+        if (codSection) codSection.classList.remove('hidden');
+        syncFulfillmentButtonsUI();
+        if (confirmBtn) {
+          confirmBtn.textContent =
+            shippingState.mode === 'pickup'
+              ? '✓ Xác nhận đặt đơn (Nhận tại quầy)'
+              : '✓ Xác nhận đặt hàng (Thanh toán khi nhận)';
+        }
+        if (subtitleEl) {
+          subtitleEl.textContent =
+            shippingState.mode === 'pickup'
+              ? 'Nhận nước ép tươi trực tiếp tại quầy Jixi Trà Vinh (0đ ship)'
+              : 'Nhận nước ép tươi và thanh toán tiền mặt trực tiếp cho shipper/quầy';
+        }
+      } else {
+        if (tabQr) tabQr.className = 'py-2 px-2.5 rounded-xl text-xs font-extrabold bg-white text-emerald-700 shadow-2xs transition-all flex items-center justify-center gap-1.5';
+        if (tabCod) tabCod.className = 'py-2 px-2.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center gap-1.5';
+        if (qrSection) qrSection.classList.remove('hidden');
+        if (codSection) codSection.classList.add('hidden');
+        if (confirmBtn) confirmBtn.textContent = '✓ Tôi đã chuyển khoản xong';
+        if (subtitleEl) subtitleEl.textContent = 'Quét mã bằng ứng dụng Ngân hàng hoặc Ví điện tử';
+      }
+      refreshVietQrCode();
+    }
+
+    function refreshVietQrCode() {
+      const { subtotal, baseShippingFee, rawShippingFee, freeShipCheck, discount, promo, grandTotal, detailedItems } = getCartSummary();
+      const bankSelect = document.getElementById('bankBinSelect');
+      const bankBin = (bankSelect && bankSelect.value) || '970424';
+      const bankInfo = BANK_ACCOUNTS[bankBin] || BANK_ACCOUNTS['970424'];
+      const transferNote = `Jixi - ${currentOrderCode}`;
+
+      const accTextEl = document.getElementById('qrAccountNumberText');
+      const qrAmountEl = document.getElementById('qrAmountText');
+      const qrNoteEl = document.getElementById('qrTransferNoteText');
+      if (accTextEl) accTextEl.textContent = bankInfo.accountNo;
+      if (qrAmountEl) qrAmountEl.textContent = formatVND(grandTotal);
+      if (qrNoteEl) qrNoteEl.textContent = transferNote;
+
+      const billCodeEl = document.getElementById('billOrderCodeLabel');
+      const billLocEl = document.getElementById('billShippingLocationLine');
+      const billSubEl = document.getElementById('billSubtotalText');
+      const billShipLabelEl = document.getElementById('billShippingDetailLabel');
+      const billShipFeeEl = document.getElementById('billShippingFeeText');
+      const billDiscRow = document.getElementById('billDiscountRow');
+      const billDiscLabel = document.getElementById('billDiscountLabel');
+      const billDiscText = document.getElementById('billDiscountText');
+      const billTotalEl = document.getElementById('billGrandTotalText');
+      const modalPromoBadge = document.getElementById('modalPromoBadge');
+
+      if (billCodeEl) billCodeEl.textContent = transferNote;
+      if (billLocEl) {
+        billLocEl.textContent = `Vị trí giao: ${shippingState.addressText} (${shippingState.distanceKm.toFixed(1)} km)`;
+      }
+      if (billSubEl) billSubEl.textContent = formatVND(subtotal);
+      if (billShipLabelEl) {
+        const freeNote = freeShipCheck && freeShipCheck.isFree && baseShippingFee > 0 ? ` • ${freeShipCheck.reason}` : '';
+        billShipLabelEl.textContent = `Phí ship theo vị trí (${shippingState.zoneLabel}, ${shippingState.distanceKm.toFixed(1)} km${freeNote}):`;
+      }
+      if (billShipFeeEl) {
+        billShipFeeEl.textContent =
+          freeShipCheck && freeShipCheck.isFree && baseShippingFee > 0
+            ? `0đ (giảm ${formatVND(baseShippingFee)})`
+            : formatVND(rawShippingFee);
+      }
+
+      if (billDiscRow) {
+        if (discount > 0 && promo) {
+          billDiscRow.classList.remove('hidden');
+          if (billDiscLabel) billDiscLabel.textContent = `Mã ưu đãi (${promo.code}):`;
+          if (billDiscText) billDiscText.textContent = `-${formatVND(discount)}`;
+        } else {
+          billDiscRow.classList.add('hidden');
+        }
+      }
+
+      if (modalPromoBadge) {
+        modalPromoBadge.textContent = promo ? `Đã bật ${promo.code}` : 'Chưa áp dụng';
+      }
+      if (billTotalEl) billTotalEl.textContent = formatVND(grandTotal);
+
+      onOrderNoteInput(orderNoteText);
+
+      const summaryList = document.getElementById('qrOrderSummaryList');
+      if (summaryList) {
+        const itemLines = detailedItems.map(
+          (row) => `
+            <li class="flex items-center justify-between gap-2 py-1 border-b border-slate-100 last:border-b-0">
+              <div class="min-w-0 flex-1">
+                <div class="font-semibold text-slate-800 truncate">${escapeHtml(row.item.name)} [${escapeHtml(row.sizeInfo.label)}]</div>
+                <div class="text-[11px] text-slate-500">${escapeHtml(row.sweetness)} • ${formatVND(row.unitPrice)}/ly</div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button
+                  type="button"
+                  onclick="adjustBillItemQty('${row.lineKey}', -1)"
+                  class="w-6 h-6 rounded-lg bg-slate-100 hover:bg-orange-100 border border-slate-200 font-extrabold text-xs text-slate-700 flex items-center justify-center"
+                  aria-label="Giảm số lượng món trong bill"
+                >
+                  -
+                </button>
+                <span class="w-5 text-center font-extrabold text-xs text-slate-900">${row.qty}</span>
+                <button
+                  type="button"
+                  onclick="adjustBillItemQty('${row.lineKey}', 1)"
+                  class="w-6 h-6 rounded-lg bg-slate-100 hover:bg-orange-100 border border-slate-200 font-extrabold text-xs text-slate-700 flex items-center justify-center"
+                  aria-label="Tăng số lượng món trong bill"
+                >
+                  +
+                </button>
+              </div>
+              <span class="font-bold text-slate-900 w-16 text-right shrink-0">${formatVND(row.lineTotal)}</span>
+            </li>
+          `
+        );
+        summaryList.innerHTML = itemLines.join('');
+      }
+
+      const payload = buildVietQrPayload(bankBin, bankInfo.accountNo, grandTotal, transferNote);
+      drawQrToCanvas(document.getElementById('vietQrCanvas'), payload);
+    }
+
+    function adjustBillItemQty(lineKey, delta) {
+      changeCartQty(lineKey, delta);
+      updateShippingUI();
+      if (cart.length === 0) {
+        closeVietQrModal();
+        showToast('Đơn hàng hiện trống');
+        return;
+      }
+      refreshVietQrCode();
+    }
+
+    function regenerateOrderCode() {
+      currentOrderCode = generateRandomOrderCode();
+      refreshVietQrCode();
+      showToast(`Đã tạo mã đơn mới: Jixi - ${currentOrderCode}`);
+    }
+
+    function openPaymentModal() {
+      const { totalQty } = getCartSummary();
+      if (totalQty === 0) {
+        showToast('Giỏ hàng đang trống, hãy chọn món trước nhé!');
+        return;
+      }
+      closeCartDrawer();
+      currentOrderCode = generateRandomOrderCode();
+      const modalPromoInput = document.getElementById('modalPromoCodeInput');
+      if (modalPromoInput) modalPromoInput.value = appliedPromoCode || '';
+      const noteInput = document.getElementById('orderNoteInput');
+      if (noteInput) noteInput.value = orderNoteText || '';
+
+      if (currentUser) {
+        const codName = document.getElementById('codCustomerName');
+        const codPhone = document.getElementById('codCustomerPhone');
+        if (codName && !codName.value) codName.value = currentUser.name;
+        if (codPhone && !codPhone.value) codPhone.value = currentUser.contact;
+      }
+
+      setPaymentMethod(paymentMethod);
+      const modal = document.getElementById('vietQrModal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function openVietQrModal() {
+      paymentMethod = 'vietqr';
+      openPaymentModal();
+    }
+
+    function closeVietQrModal() {
+      const modal = document.getElementById('vietQrModal');
+      if (modal) modal.classList.add('hidden');
+      setActiveMobileNav('home');
+    }
+
+    function confirmOrderPaid() {
+      const paidCode = currentOrderCode;
+      const isCod = paymentMethod === 'cod';
+      const isPickup = shippingState.mode === 'pickup';
+      const { grandTotal, detailedItems, promo } = getCartSummary();
+      const earnedPoints = Math.max(1, Math.floor(grandTotal / 10000));
+      const usedPromoCode = (promo && promo.code) || appliedPromoCode;
+
+      if (usedPromoCode) {
+        consumeVoucherAfterOrder(usedPromoCode, currentUser);
+      }
+
+      if (currentUser) {
+        currentUser.points = Number(currentUser.points || 0) + earnedPoints;
+        currentUser.orders.unshift({
+          code: `Jixi - ${paidCode}`,
+          total: grandTotal,
+          earnedPoints,
+          method: isCod ? (isPickup ? 'Nhận tại quầy' : 'COD') : 'VietQR',
+          summary: detailedItems.map((d) => `${d.qty}x ${d.item.name} [${d.sizeInfo.code}]`).join(', '),
+          note: orderNoteText,
+          items: detailedItems.map((d) => ({
+            itemId: d.itemId,
+            sizeCode: d.sizeCode,
+            sweetness: d.sweetness,
+            ice: d.ice,
+            qty: d.qty
+          }))
+        });
+        updateAuthHeaderUI();
+      }
+
+      cart = [];
+      appliedPromoCode = '';
+      orderNoteText = '';
+      const cartInput = document.getElementById('promoCodeInput');
+      const modalInput = document.getElementById('modalPromoCodeInput');
+      const noteInput = document.getElementById('orderNoteInput');
+      if (cartInput) cartInput.value = '';
+      if (modalInput) modalInput.value = '';
+      if (noteInput) noteInput.value = '';
+      onOrderNoteInput('');
+
+      renderCart();
+      closeVietQrModal();
+
+      const pointMsg = currentUser ? ` (+${earnedPoints} điểm tích lũy)` : '';
+      const voucherMsg = usedPromoCode ? ` • Đã dùng mã ${usedPromoCode}` : '';
+      showToast(
+        isCod
+          ? isPickup
+            ? `Đã đặt đơn nhận tại quầy Jixi - ${paidCode}${pointMsg}${voucherMsg}!`
+            : `Đã đặt đơn COD Jixi - ${paidCode}${pointMsg}${voucherMsg}!`
+          : `Đã ghi nhận chuyển khoản VietQR Jixi - ${paidCode}${pointMsg}${voucherMsg}!`
+      );
+    }
+
+    // =========================================================================
+    // 5. ĐĂNG NHẬP, ĐĂNG KÝ, TRANG CÁ NHÂN & ĐỔI ĐIỂM TÍCH LŨY
+    // =========================================================================
+    function getMemberTierBadge(points) {
+      const pts = Number(points || 0);
+      if (pts >= 30) return '👑 Hạng Kim Cương';
+      if (pts >= 15) return '💎 Hạng Sành Vị';
+      return '🌱 Hạng Tươi Mát';
+    }
+
+    function updateAuthHeaderUI() {
+      const labelEl = document.getElementById('headerAuthLabel');
+      const mobileLabelEl = document.getElementById('mobileNavAccountLabel');
+      if (currentUser) {
+        const pts = Number(currentUser.points || 0);
+        const displayText = `${currentUser.name} • ${pts}đ`;
+        if (labelEl) labelEl.textContent = displayText;
+        if (mobileLabelEl) mobileLabelEl.textContent = currentUser.name.split(' ').slice(-1)[0] || currentUser.name;
+      } else {
+        if (labelEl) labelEl.textContent = 'Tài Khoản';
+        if (mobileLabelEl) mobileLabelEl.textContent = 'Tài Khoản';
+      }
+      syncPointsDisplays();
+    }
+
+    function syncPointsDisplays() {
+      const pts = currentUser ? Number(currentUser.points || 0) : 0;
+      const profilePointsEl = document.getElementById('profilePointsText');
+      const tierEl = document.getElementById('profileMemberTier');
+      const redeemPill = document.getElementById('redeemablePointsPill');
+
+      if (profilePointsEl) profilePointsEl.textContent = `${pts} điểm`;
+      if (tierEl) tierEl.textContent = getMemberTierBadge(pts);
+      if (redeemPill) redeemPill.textContent = `${pts} điểm khả dụng`;
+    }
+
+    function openAuthModal(defaultTab = 'login') {
+      const modal = document.getElementById('authModal');
+      if (!modal) return;
+      setActiveMobileNav('account');
+
+      const tabsBar = document.getElementById('authTabsBar');
+      const loginForm = document.getElementById('loginForm');
+      const registerForm = document.getElementById('registerForm');
+      const profileView = document.getElementById('loggedInProfileView');
+      const titleEl = document.getElementById('authModalTitle');
+      const subEl = document.getElementById('authModalSubtitle');
+
+      if (currentUser) {
+        if (tabsBar) tabsBar.classList.add('hidden');
+        if (loginForm) loginForm.classList.add('hidden');
+        if (registerForm) registerForm.classList.add('hidden');
+        if (profileView) profileView.classList.remove('hidden');
+        if (titleEl) titleEl.textContent = `Xin chào, ${currentUser.name}`;
+        if (subEl) subEl.textContent = 'Trang cá nhân khách hàng • Điểm tích lũy, Đơn đã mua & Ưu đãi';
+
+        document.getElementById('profileNameText').textContent = currentUser.name;
+        document.getElementById('profileContactText').textContent = `Liên hệ: ${currentUser.contact}`;
+        document.getElementById('profileEditNameInput').value = currentUser.name || '';
+        document.getElementById('profileEditContactInput').value = currentUser.contact || '';
+        document.getElementById('profileEditAddressInput').value = currentUser.address || '';
+
+        const addrEl = document.getElementById('profileAddressText');
+        if (addrEl) {
+          addrEl.textContent = currentUser.address ? `📍 ${currentUser.address}` : 'Chưa đặt địa chỉ mặc định';
+        }
+
+        syncPointsDisplays();
+        renderUserOrdersList();
+        renderPersonalPromosList();
+        switchPersonalTab(activePersonalTab);
+      } else {
+        if (tabsBar) tabsBar.classList.remove('hidden');
+        if (profileView) profileView.classList.add('hidden');
+        if (titleEl) titleEl.textContent = 'Tài khoản Nước Ép Jixi';
+        if (subEl) subEl.textContent = 'Đăng nhập hoặc đăng ký để lưu thông tin & đơn hàng';
+        switchAuthTab(defaultTab);
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeAuthModal() {
+      const modal = document.getElementById('authModal');
+      if (modal) modal.classList.add('hidden');
+      setActiveMobileNav('home');
+    }
+
+    function switchPersonalTab(tabName) {
+      activePersonalTab = tabName || 'info';
+      const tabMap = {
+        orders: {
+          btn: document.getElementById('personalTabOrders'),
+          panel: document.getElementById('personalPanelOrders')
+        },
+        info: {
+          btn: document.getElementById('personalTabInfo'),
+          panel: document.getElementById('personalPanelInfo')
+        },
+        promos: {
+          btn: document.getElementById('personalTabPromos'),
+          panel: document.getElementById('personalPanelPromos')
+        }
+      };
+
+      Object.entries(tabMap).forEach(([key, pair]) => {
+        const isSelected = key === activePersonalTab;
+        if (pair.btn) {
+          pair.btn.className = isSelected
+            ? 'py-2 px-2 rounded-xl text-[11px] sm:text-xs font-extrabold bg-white text-orange-600 shadow-2xs transition-all whitespace-nowrap'
+            : 'py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold text-slate-600 hover:text-slate-900 transition-all whitespace-nowrap';
+        }
+        if (pair.panel) {
+          pair.panel.classList.toggle('hidden', !isSelected);
+        }
+      });
+
+      if (activePersonalTab === 'orders') {
+        renderUserOrdersList();
+      } else if (activePersonalTab === 'promos') {
+        renderPersonalPromosList();
+      }
+    }
+
+    function savePersonalProfileInfo() {
+      if (!currentUser) return;
+      const newName = document.getElementById('profileEditNameInput').value.trim();
+      const newContact = document.getElementById('profileEditContactInput').value.trim();
+      const newAddress = document.getElementById('profileEditAddressInput').value.trim();
+
+      if (!newName || !newContact) {
+        showToast('Vui lòng nhập đầy đủ họ tên và số điện thoại/liên hệ.');
+        return;
+      }
+
+      currentUser.name = newName;
+      currentUser.contact = newContact;
+      currentUser.address = newAddress;
+
+      document.getElementById('profileNameText').textContent = currentUser.name;
+      document.getElementById('profileContactText').textContent = `Liên hệ: ${currentUser.contact}`;
+      const titleEl = document.getElementById('authModalTitle');
+      if (titleEl) titleEl.textContent = `Xin chào, ${currentUser.name}`;
+      const addrEl = document.getElementById('profileAddressText');
+      if (addrEl) {
+        addrEl.textContent = currentUser.address ? `📍 ${currentUser.address}` : 'Chưa đặt địa chỉ mặc định';
+      }
+
+      updateAuthHeaderUI();
+      showToast('Đã lưu thông tin cá nhân của bạn!');
+    }
+
+    function openRewardsModal() {
+      if (!currentUser) {
+        openAuthModal('login');
+        return;
+      }
+      renderLoyaltyRewardsList();
+      const modal = document.getElementById('rewardsModal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeRewardsModal() {
+      const modal = document.getElementById('rewardsModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function renderLoyaltyRewardsList() {
+      const listEl = document.getElementById('loyaltyRewardsList');
+      if (!listEl || !currentUser) return;
+      syncPointsDisplays();
+
+      const currentPts = Number(currentUser.points || 0);
+      listEl.innerHTML = LOYALTY_REWARDS.map((rew) => {
+        const canRedeem = currentPts >= rew.cost;
+        return `
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="font-extrabold text-xs sm:text-sm text-slate-900">${escapeHtml(rew.title)}</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(rew.subtitle)}</div>
+            </div>
+            <button
+              type="button"
+              ${canRedeem ? '' : 'disabled'}
+              onclick="redeemLoyaltyReward('${rew.id}')"
+              class="px-3 py-2 rounded-xl font-bold text-[11px] shrink-0 transition-colors ${
+                canRedeem
+                  ? 'bg-orange-500 hover:bg-orange-600 text-white shadow-2xs'
+                  : 'bg-slate-200 text-slate-400 cursor-not-allowed'
+              }"
+            >
+              ${canRedeem ? `Đổi (${rew.cost}đ)` : `Cần ${rew.cost}đ`}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function redeemLoyaltyReward(rewardId) {
+      if (!currentUser) return;
+      const rew = LOYALTY_REWARDS.find((r) => r.id === rewardId);
+      if (!rew) return;
+
+      const currentPts = Number(currentUser.points || 0);
+      if (currentPts < rew.cost) {
+        showToast(`Bạn cần ${rew.cost} điểm để đổi thưởng này.`);
+        return;
+      }
+
+      currentUser.points = currentPts - rew.cost;
+      const uniqueCode = `${rew.promoCode}-${String(Math.floor(10 + Math.random() * 89))}`;
+      PROMO_CODES[uniqueCode] = { ...rew.promoSpec, code: uniqueCode, isRedeemedReward: true };
+      appliedPromoCode = uniqueCode;
+
+      const cartInput = document.getElementById('promoCodeInput');
+      const modalInput = document.getElementById('modalPromoCodeInput');
+      if (cartInput) cartInput.value = uniqueCode;
+      if (modalInput) modalInput.value = uniqueCode;
+
+      updateAuthHeaderUI();
+      renderCart();
+      renderLoyaltyRewardsList();
+      if (document.getElementById('vietQrModal') && !document.getElementById('vietQrModal').classList.contains('hidden')) {
+        refreshVietQrCode();
+      }
+      showToast(`Đã đổi ${rew.cost} điểm lấy ưu đãi "${rew.title}" (mã ${uniqueCode})!`);
+    }
+
+    function renderPersonalPromosList() {
+      const listEl = document.getElementById('personalPromosList');
+      const countLabel = document.getElementById('personalVoucherCountLabel');
+      if (!listEl) return;
+
+      const availableCodes = getUserAvailableVouchers(currentUser);
+      if (countLabel) {
+        countLabel.textContent = `${availableCodes.length} mã khả dụng`;
+      }
+
+      const promos = availableCodes
+        .map((code) => PROMO_CODES[code])
+        .filter(Boolean);
+
+      if (promos.length === 0) {
+        listEl.innerHTML = `<div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 text-slate-500 text-center">Bạn đã sử dụng hết 3 mã ưu đãi mặc định của tài khoản. Có thể bấm "Đổi điểm" để nhận ưu đãi mới!</div>`;
+        return;
+      }
+
+      listEl.innerHTML = promos
+        .map((p) => {
+          const isApplied = appliedPromoCode === p.code;
+          return `
+            <div class="p-3 rounded-2xl bg-amber-50/60 border border-amber-200/80 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-lg bg-white border border-amber-200 font-extrabold text-orange-600">${escapeHtml(p.code)}</span>
+                  <span class="text-[10px] font-bold text-slate-500">Dùng 1 lần</span>
+                  ${isApplied ? '<span class="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">Đang áp dụng</span>' : ''}
+                </div>
+                <div class="text-[11px] text-slate-700 font-medium mt-1">${escapeHtml(p.label)}</div>
+              </div>
+              <button
+                type="button"
+                onclick="applyPromoFromPersonal('${p.code}')"
+                class="px-3 py-1.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-[11px] shrink-0 transition-colors"
+              >
+                Dùng mã
+              </button>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function applyPromoFromPersonal(code) {
+      const upper = String(code || '').trim().toUpperCase();
+      if (!hasVoucherAvailable(upper)) {
+        showToast(`Mã ${upper} đã được sử dụng.`);
+        return;
+      }
+      const cartInput = document.getElementById('promoCodeInput');
+      const modalInput = document.getElementById('modalPromoCodeInput');
+      if (cartInput) cartInput.value = upper;
+      if (modalInput) modalInput.value = upper;
+      appliedPromoCode = upper;
+      renderCart();
+      renderPersonalPromosList();
+      showToast(`Đã chọn mã ${upper} cho đơn hàng của bạn!`);
+    }
+
+    function reorderPastOrder(orderIdx) {
+      if (!currentUser || !Array.isArray(currentUser.orders)) return;
+      const ord = currentUser.orders[orderIdx];
+      if (!ord || !Array.isArray(ord.items) || ord.items.length === 0) {
+        showToast('Đơn này chưa có danh sách món chi tiết để thêm lại.');
+        return;
+      }
+
+      let addedCount = 0;
+      ord.items.forEach((entry) => {
+        const item = MENU_ITEMS.find((m) => m.id === entry.itemId);
+        if (!item) return;
+        const sz = SIZE_CONFIG[entry.sizeCode] || SIZE_CONFIG.M;
+        const qty = Math.max(1, Number(entry.qty) || 1);
+        const sweetness = entry.sweetness || 'Chuẩn vị';
+        const ice = entry.ice || 'Đá chuẩn';
+        const lineKey = `${item.id}__${sz.code}__${sweetness}__${ice}`;
+        const existing = cart.find((c) => c.lineKey === lineKey);
+        if (existing) {
+          existing.qty += qty;
+        } else {
+          cart.push({ lineKey, itemId: item.id, sizeCode: sz.code, sweetness, ice, qty });
+        }
+        addedCount += qty;
+      });
+
+      renderCart();
+      closeAuthModal();
+      openCartDrawer();
+      showToast(`Đã thêm ${addedCount} ly từ đơn ${ord.code} vào giỏ hàng!`);
+    }
+
+    function renderUserOrdersList() {
+      const listEl = document.getElementById('profileOrdersList');
+      if (!listEl || !currentUser) return;
+
+      if (!currentUser.orders || currentUser.orders.length === 0) {
+        listEl.innerHTML = `<div class="p-3 rounded-xl bg-slate-50 text-slate-400 text-center">Chưa có đơn hàng nào trong phiên này.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = currentUser.orders
+        .map((ord, idx) => {
+          const ptsEarned = ord.earnedPoints ? `<span class="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">+${ord.earnedPoints} điểm</span>` : '';
+          const noteHtml = ord.note ? `<div class="text-[10px] text-amber-700 mt-0.5 truncate">📝 Ghi chú: ${escapeHtml(ord.note)}</div>` : '';
+          return `
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2">
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-1.5 font-bold text-slate-800">
+                  <span>${escapeHtml(ord.code)}</span>
+                  <span class="text-emerald-700">• ${escapeHtml(ord.method)}</span>
+                  ${ptsEarned}
+                </div>
+                <div class="text-[11px] text-slate-500 truncate mt-0.5">${escapeHtml(ord.summary)}</div>
+                ${noteHtml}
+                <div class="text-xs font-extrabold text-orange-600 mt-1">${formatVND(ord.total)}</div>
+              </div>
+              <button
+                type="button"
+                onclick="reorderPastOrder(${idx})"
+                class="px-2.5 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-[11px] shrink-0 shadow-2xs transition-colors"
+              >
+                + Thêm giỏ
+              </button>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function switchAuthTab(tab) {
+      const isRegister = tab === 'register';
+      const tabLogin = document.getElementById('authTabLogin');
+      const tabRegister = document.getElementById('authTabRegister');
+      const loginForm = document.getElementById('loginForm');
+      const registerForm = document.getElementById('registerForm');
+      const errLogin = document.getElementById('authErrorText');
+      const errReg = document.getElementById('registerErrorText');
+
+      if (errLogin) errLogin.classList.add('hidden');
+      if (errReg) errReg.classList.add('hidden');
+
+      if (tabLogin) {
+        tabLogin.className = !isRegister
+          ? 'py-2 px-3 rounded-xl text-xs font-extrabold bg-white text-orange-600 shadow-2xs transition-all'
+          : 'py-2 px-3 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition-all';
+      }
+      if (tabRegister) {
+        tabRegister.className = isRegister
+          ? 'py-2 px-3 rounded-xl text-xs font-extrabold bg-white text-emerald-700 shadow-2xs transition-all'
+          : 'py-2 px-3 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition-all';
+      }
+      if (loginForm) loginForm.classList.toggle('hidden', isRegister);
+      if (registerForm) registerForm.classList.toggle('hidden', !isRegister);
+    }
+
+    function handleLoginSubmit(event) {
+      event.preventDefault();
+      const contactInput = document.getElementById('loginPhoneInput').value.trim();
+      const passwordInput = document.getElementById('loginPasswordInput').value;
+      const errEl = document.getElementById('authErrorText');
+
+      const found = registeredUsers.find(
+        (u) => u.contact.toLowerCase() === contactInput.toLowerCase() && u.password === passwordInput
+      );
+
+      if (!found) {
+        if (errEl) {
+          errEl.textContent = 'Thông tin đăng nhập chưa đúng. Bạn có thể bấm "Đăng ký" để tạo tài khoản mới.';
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (!Array.isArray(found.vouchers)) {
+        found.vouchers = [...DEFAULT_USER_VOUCHERS];
+      }
+      if (errEl) errEl.classList.add('hidden');
+      currentUser = found;
+      activePersonalTab = 'info';
+      updateAuthHeaderUI();
+      renderCart();
+      openAuthModal('login');
+      showToast(`Chào mừng ${currentUser.name} đã quay lại Jixi!`);
+    }
+
+    function handleRegisterSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('registerNameInput').value.trim();
+      const contact = document.getElementById('registerPhoneInput').value.trim();
+      const password = document.getElementById('registerPasswordInput').value;
+      const address = document.getElementById('registerAddressInput').value.trim();
+      const errEl = document.getElementById('registerErrorText');
+
+      if (!name || !contact || password.length < 4 || !address) {
+        if (errEl) {
+          errEl.textContent = 'Vui lòng nhập đầy đủ họ tên, số điện thoại, mật khẩu (≥ 4 ký tự) và địa chỉ giao hàng.';
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      const exists = registeredUsers.some((u) => u.contact.toLowerCase() === contact.toLowerCase());
+      if (exists) {
+        if (errEl) {
+          errEl.textContent = 'Số điện thoại/email này đã được đăng ký. Vui lòng chuyển sang tab Đăng nhập.';
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      const newUser = {
+        name,
+        contact,
+        password,
+        address,
+        points: 5,
+        vouchers: [...DEFAULT_USER_VOUCHERS],
+        orders: []
+      };
+      registeredUsers.push(newUser);
+      currentUser = newUser;
+      activePersonalTab = 'info';
+
+      if (pendingRegisterLocation) {
+        const { roadDist, fee, formattedAddr, rawAddress } = pendingRegisterLocation;
+        const zoneSelect = document.getElementById('shippingZoneSelect');
+        const customBox = document.getElementById('customDistanceBox');
+        const customAddrInput = document.getElementById('customAddressInput');
+        const customKmInput = document.getElementById('customKmInput');
+        if (zoneSelect) zoneSelect.value = 'custom';
+        if (customBox) customBox.classList.remove('hidden');
+        if (customAddrInput && rawAddress) customAddrInput.value = rawAddress;
+        if (customKmInput) customKmInput.value = String(roadDist);
+        updateGoogleMapsLink(rawAddress || address);
+        shippingState = {
+          mode: 'custom',
+          fee,
+          distanceKm: roadDist,
+          addressText: formattedAddr || address,
+          zoneLabel: `GPS ${roadDist.toFixed(1)}km`
+        };
+        updateShippingUI();
+        pendingRegisterLocation = null;
+      }
+
+      if (errEl) errEl.classList.add('hidden');
+      document.getElementById('registerForm').reset();
+      const locStatusEl = document.getElementById('registerLocationStatus');
+      if (locStatusEl) {
+        locStatusEl.textContent = 'Hỗ trợ lấy vị trí hiện tại để tự động tính khoảng cách & phí ship.';
+      }
+      updateAuthHeaderUI();
+      renderCart();
+      openAuthModal('login');
+      showToast(`Tạo tài khoản thành công! Xin chào ${currentUser.name} (+5 điểm & 3 mã ưu đãi).`);
+    }
+
+    function onRegisterAddressInput(val) {
+      const clean = String(val || '').trim();
+      const statusEl = document.getElementById('registerLocationStatus');
+      if (!clean) {
+        pendingRegisterLocation = null;
+        if (statusEl) {
+          statusEl.textContent = 'Bấm Định vị vị trí trên điện thoại để tự động lấy địa chỉ & khoảng cách từ Quán Jixi.';
+        }
+        return;
+      }
+
+      const coords = extractCoordsFromText(clean);
+      if (coords) {
+        const rawDist = haversineKm(JIXI_ORIGIN.lat, JIXI_ORIGIN.lng, coords.lat, coords.lng);
+        const roadDist = Number(Math.max(0.5, rawDist * 1.25).toFixed(1));
+        const fee = calculateShippingByKm(roadDist);
+        pendingRegisterLocation = {
+          roadDist,
+          fee,
+          rawAddress: clean,
+          formattedAddr: `Giao tới ${clean} (~${roadDist.toFixed(1)} km)`
+        };
+        if (statusEl) {
+          statusEl.textContent = `✓ Đã nhận tọa độ (~${roadDist.toFixed(1)} km) • Phí ship dự kiến: ${formatVND(fee)}`;
+        }
+        return;
+      }
+
+      const localArea = matchLocalAreaCoord(clean);
+      if (localArea) {
+        const rawDist = haversineKm(JIXI_ORIGIN.lat, JIXI_ORIGIN.lng, localArea.lat, localArea.lng);
+        const roadDist = Number(Math.max(0.5, rawDist * 1.25).toFixed(1));
+        const fee = calculateShippingByKm(roadDist);
+        pendingRegisterLocation = {
+          roadDist,
+          fee,
+          rawAddress: clean,
+          formattedAddr: `Giao tới ${clean} (${localArea.label}, ~${roadDist.toFixed(1)} km)`
+        };
+        if (statusEl) {
+          statusEl.textContent = `✓ Khu vực ${localArea.label} (~${roadDist.toFixed(1)} km) • Phí ship dự kiến: ${formatVND(fee)}`;
+        }
+      }
+    }
+
+    async function detectRegisterLocation() {
+      if (isDetectingGpsNow) {
+        showToast('Đang lấy vị trí GPS trên điện thoại...');
+        return;
+      }
+
+      const btn = document.getElementById('btnRegisterDetectGps');
+      const addrInput = document.getElementById('registerAddressInput');
+      const statusEl = document.getElementById('registerLocationStatus');
+
+      if (!navigator.geolocation) {
+        if (statusEl) {
+          statusEl.textContent = 'Trình duyệt trên điện thoại không hỗ trợ GPS, bạn hãy nhập địa chỉ nhận hàng nhé.';
+        }
+        showToast('Trình duyệt trên điện thoại không hỗ trợ định vị GPS.');
+        return;
+      }
+
+      isDetectingGpsNow = true;
+      if (btn) btn.innerHTML = '<span>⏳ Đang lấy GPS...</span>';
+      if (statusEl) statusEl.textContent = 'Đang lấy vị trí GPS trực tiếp từ điện thoại...';
+
+      try {
+        const pos = await queryGeolocationPosition();
+        const { latitude, longitude, accuracy } = pos.coords;
+        const rawDist = haversineKm(JIXI_ORIGIN.lat, JIXI_ORIGIN.lng, latitude, longitude);
+        const roadDist = Number(Math.max(0.1, rawDist * 1.25).toFixed(1));
+        const fee = calculateShippingByKm(roadDist);
+
+        const resolvedAddr = await reverseGeocodeCoords(latitude, longitude);
+        const readableAddress = resolvedAddr || `Vị trí GPS (${latitude.toFixed(5)}, ${longitude.toFixed(5)})`;
+        const accText = accuracy && accuracy > 0 ? ` • độ chính xác ~${Math.round(accuracy)}m` : '';
+
+        if (addrInput) addrInput.value = readableAddress;
+        pendingRegisterLocation = {
+          roadDist,
+          fee,
+          rawAddress: readableAddress,
+          formattedAddr: `${readableAddress} (~${roadDist.toFixed(1)} km)`
+        };
+
+        if (statusEl) {
+          statusEl.textContent = `✓ GPS: ${readableAddress} (~${roadDist.toFixed(1)} km • Ship ${formatVND(fee)}${accText})`;
+        }
+        showToast(`Đã lấy vị trí GPS (~${roadDist.toFixed(1)} km)!`);
+      } catch (err) {
+        const msg = getGeolocationErrorMessage(err);
+        if (statusEl) {
+          statusEl.textContent = msg;
+        }
+        showToast(msg);
+      } finally {
+        isDetectingGpsNow = false;
+        if (btn) btn.innerHTML = '<span>🛰️ Định vị vị trí</span>';
+      }
+    }
+
+    function handleLogoutUser() {
+      currentUser = null;
+      activePersonalTab = 'info';
+      updateAuthHeaderUI();
+      renderCart();
+      closeAuthModal();
+      showToast('Đã đăng xuất tài khoản.');
+    }
+
+    // =========================================================================
+    // 6. CHI TIẾT SẢN PHẨM, ĐÁNH GIÁ & ĐĂNG HÌNH THỰC TẾ
+    // =========================================================================
+    function openProductDetailModal(itemId) {
+      const item = MENU_ITEMS.find((m) => m.id === itemId);
+      if (!item) return;
+
+      activeDetailItemId = item.id;
+      const segMeta = SEGMENT_META[item.segment] || { label: 'Nước ép', badgeClass: 'bg-slate-100 text-slate-700' };
+
+      document.getElementById('detailEmoji').textContent = item.emoji;
+      const segBadge = document.getElementById('detailSegmentBadge');
+      segBadge.textContent = segMeta.label;
+      segBadge.className = `inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold ${segMeta.badgeClass}`;
+      document.getElementById('detailTitle').textContent = item.name;
+      document.getElementById('detailDescription').textContent = item.description;
+      document.getElementById('detailRecipeNote').textContent = item.recipeNote;
+      document.getElementById('detailBrewTip').textContent = item.brewTip;
+
+      document.getElementById('detailSizeSelect').value = 'M';
+      document.getElementById('detailSweetSelect').value = 'Chuẩn vị';
+      document.getElementById('detailIceSelect').value = 'Đá chuẩn';
+      updateDetailPriceDisplay();
+
+      clearReviewImage();
+      renderProductReviews(item);
+      document.getElementById('productDetailModal').classList.remove('hidden');
+    }
+
+    function closeProductDetailModal() {
+      activeDetailItemId = null;
+      document.getElementById('productDetailModal').classList.add('hidden');
+    }
+
+    function updateDetailPriceDisplay() {
+      const item = MENU_ITEMS.find((m) => m.id === activeDetailItemId);
+      if (!item) return;
+      const sizeCode = document.getElementById('detailSizeSelect').value || 'M';
+      const sz = SIZE_CONFIG[sizeCode] || SIZE_CONFIG.M;
+      document.getElementById('detailVolume').textContent = `${sz.volumeText} (${sz.label})`;
+      document.getElementById('detailPrice').textContent = formatVND(getUnitPrice(item, sz.code));
+    }
+
+    function handleReviewImageSelect(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        pendingReviewImageDataUrl = String(e.target.result || '');
+        const fileNameEl = document.getElementById('reviewPhotoFileName');
+        const previewWrapper = document.getElementById('reviewImagePreviewWrapper');
+        const previewImg = document.getElementById('reviewImagePreview');
+        if (fileNameEl) fileNameEl.textContent = file.name;
+        if (previewImg) previewImg.src = pendingReviewImageDataUrl;
+        if (previewWrapper) previewWrapper.classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearReviewImage() {
+      pendingReviewImageDataUrl = '';
+      const input = document.getElementById('reviewPhotoInput');
+      const fileNameEl = document.getElementById('reviewPhotoFileName');
+      const previewWrapper = document.getElementById('reviewImagePreviewWrapper');
+      if (input) input.value = '';
+      if (fileNameEl) fileNameEl.textContent = 'Chưa chọn ảnh';
+      if (previewWrapper) previewWrapper.classList.add('hidden');
+    }
+
+    function submitProductReview(event) {
+      event.preventDefault();
+      const item = MENU_ITEMS.find((m) => m.id === activeDetailItemId);
+      if (!item) return;
+
+      const author = document.getElementById('reviewAuthorInput').value.trim();
+      const rating = Number(document.getElementById('reviewStarSelect').value || 5);
+      const comment = document.getElementById('reviewCommentInput').value.trim();
+      if (!author || !comment) return;
+
+      item.reviews.unshift({
+        author,
+        rating,
+        comment,
+        image: pendingReviewImageDataUrl
+      });
+
+      document.getElementById('reviewAuthorInput').value = '';
+      document.getElementById('reviewCommentInput').value = '';
+      clearReviewImage();
+      renderProductReviews(item);
+      renderMenu();
+      showToast('Đã đăng đánh giá của bạn!');
+    }
+
+    function renderProductReviews(item) {
+      const summaryEl = document.getElementById('detailRatingSummary');
+      const listEl = document.getElementById('detailReviewsList');
+      if (!listEl) return;
+
+      const count = item.reviews.length;
+      if (summaryEl) {
+        if (count === 0) {
+          summaryEl.textContent = '5.0 ★ (Chưa có đánh giá)';
+        } else {
+          const avg = (item.reviews.reduce((s, r) => s + r.rating, 0) / count).toFixed(1);
+          summaryEl.textContent = `${avg} ★ (${count} đánh giá)`;
+        }
+      }
+
+      if (count === 0) {
+        listEl.innerHTML = `<p class="text-xs text-slate-400 italic py-2">Chưa có đánh giá nào cho món này. Hãy là người đầu tiên chia sẻ nhé!</p>`;
+        return;
+      }
+
+      listEl.innerHTML = item.reviews
+        .map((rev) => {
+          const stars = '★'.repeat(rev.rating) + '☆'.repeat(Math.max(0, 5 - rev.rating));
+          const photoHtml = rev.image
+            ? `<img src="${rev.image}" alt="Ảnh thực tế của ${escapeHtml(rev.author)}" class="mt-2 w-28 h-28 object-cover rounded-xl border border-slate-200" />`
+            : '';
+          return `
+            <div class="p-3 rounded-2xl bg-white border border-slate-200/80 space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-xs text-slate-800">${escapeHtml(rev.author)}</span>
+                <span class="text-xs text-amber-500 font-bold">${stars}</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(rev.comment)}</p>
+              ${photoHtml}
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    // =========================================================================
+    // 7. TẠO CHUỖI PAYLOAD CHUẨN VIETQR (EMVCo NAPAS) & VẼ QR CODE CHUẨN ISO/IEC 18004
+    // =========================================================================
+    function formatEmvTag(id, value) {
+      const strVal = String(value);
+      const len = String(strVal.length).padStart(2, '0');
+      return `${id}${len}${strVal}`;
+    }
+
+    function computeCrc16Ccitt(str) {
+      let crc = 0xffff;
+      for (let i = 0; i < str.length; i++) {
+        crc ^= str.charCodeAt(i) << 8;
+        for (let j = 0; j < 8; j++) {
+          if ((crc & 0x8000) !== 0) {
+            crc = ((crc << 1) ^ 0x1021) & 0xffff;
+          } else {
+            crc = (crc << 1) & 0xffff;
+          }
+        }
+      }
+      return crc.toString(16).toUpperCase().padStart(4, '0');
+    }
+
+    function buildVietQrPayload(bankBin, accountNo, amount, addInfo) {
+      const cleanBin = String(bankBin || '970424').replace(/\D/g, '').padStart(6, '0').slice(0, 6);
+      const cleanAcc = String(accountNo || '0915030496').trim();
+
+      const guid = formatEmvTag('00', 'A000000727');
+      const bankAndAcc = formatEmvTag('00', cleanBin) + formatEmvTag('01', cleanAcc);
+      const beneficiary = formatEmvTag('01', bankAndAcc);
+      const serviceCode = formatEmvTag('02', 'QRIBFTTA');
+      const merchantAccountInfo = formatEmvTag('38', guid + beneficiary + serviceCode);
+
+      const cleanAmount = Math.max(0, Math.round(Number(amount) || 0));
+      const cleanNote = String(addInfo || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-zA-Z0-9 \-]/g, '')
+        .trim()
+        .slice(0, 25);
+
+      let payload = '';
+      payload += formatEmvTag('00', '01');
+      payload += formatEmvTag('01', cleanAmount > 0 ? '12' : '11');
+      payload += merchantAccountInfo;
+      payload += formatEmvTag('53', '704');
+      if (cleanAmount > 0) {
+        payload += formatEmvTag('54', String(cleanAmount));
+      }
+      payload += formatEmvTag('58', 'VN');
+      if (cleanNote) {
+        payload += formatEmvTag('62', formatEmvTag('08', cleanNote));
+      }
+      payload += '6304';
+      payload += computeCrc16Ccitt(payload);
+      return payload;
+    }
+
+    const QrEncoder = (() => {
+      const EXP = new Array(256);
+      const LOG = new Array(256);
+      let val = 1;
+      for (let i = 0; i < 255; i++) {
+        EXP[i] = val;
+        LOG[val] = i;
+        val <<= 1;
+        if (val & 0x100) val ^= 0x11d;
+      }
+      EXP[255] = EXP[0];
+
+      function gfMul(a, b) {
+        if (a === 0 || b === 0) return 0;
+        return EXP[(LOG[a] + LOG[b]) % 255];
+      }
+
+      function getGeneratorPoly(ecLen) {
+        let poly = [1];
+        for (let i = 0; i < ecLen; i++) {
+          const factor = [1, EXP[i]];
+          const next = new Array(poly.length + 1).fill(0);
+          for (let a = 0; a < poly.length; a++) {
+            for (let b = 0; b < factor.length; b++) {
+              next[a + b] ^= gfMul(poly[a], factor[b]);
+            }
+          }
+          poly = next;
+        }
+        return poly;
+      }
+
+      function computeRsEc(dataBlock, ecLen) {
+        const gen = getGeneratorPoly(ecLen);
+        const rem = new Array(ecLen).fill(0);
+        for (let i = 0; i < dataBlock.length; i++) {
+          const factor = dataBlock[i] ^ rem[0];
+          rem.shift();
+          rem.push(0);
+          for (let j = 0; j < ecLen; j++) {
+            rem[j] ^= gfMul(gen[j + 1], factor);
+          }
+        }
+        return rem;
+      }
+
+      const VERSIONS = [
+        null,
+        [26, 7, 1, []],
+        [44, 10, 1, [6, 18]],
+        [70, 15, 1, [6, 22]],
+        [100, 20, 1, [6, 26]],
+        [134, 26, 1, [6, 30]],
+        [172, 18, 2, [6, 34]],
+        [196, 20, 2, [6, 22, 38]],
+        [242, 24, 2, [6, 24, 42]],
+        [292, 30, 2, [6, 26, 46]],
+        [346, 18, 4, [6, 28, 50]]
+      ];
+
+      function maskCondition(maskId, r, c) {
+        switch (maskId) {
+          case 0: return (r + c) % 2 === 0;
+          case 1: return r % 2 === 0;
+          case 2: return c % 3 === 0;
+          case 3: return (r + c) % 3 === 0;
+          case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+          case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
+          case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
+          case 7: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
+          default: return false;
+        }
+      }
+
+      function applyFormatBits(modules, maskId) {
+        const size = modules.length;
+        const fmtData = (0b01 << 3) | (maskId & 0x7);
+        let rem = fmtData << 10;
+        const poly = 0x537;
+        for (let i = 14; i >= 10; i--) {
+          if ((rem >>> i) & 1) {
+            rem ^= poly << (i - 10);
+          }
+        }
+        const rawFmt = ((fmtData << 10) | rem) ^ 0x5412;
+        const getBit = (idxFromMsb) => ((rawFmt >>> (14 - idxFromMsb)) & 1) === 1;
+
+        const aroundTopLeft = [
+          [8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5],
+          [8, 7], [8, 8], [7, 8],
+          [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8]
+        ];
+        for (let i = 0; i < 15; i++) {
+          const [r, c] = aroundTopLeft[i];
+          modules[r][c] = getBit(i);
+        }
+
+        for (let i = 0; i < 7; i++) {
+          modules[size - 1 - i][8] = getBit(i);
+        }
+        for (let i = 7; i < 15; i++) {
+          modules[8][size - 15 + i] = getBit(i);
+        }
+      }
+
+      function calcPenaltyScore(modules) {
+        const size = modules.length;
+        let penalty = 0;
+
+        for (let r = 0; r < size; r++) {
+          let run = 1;
+          for (let c = 1; c < size; c++) {
+            if (modules[r][c] === modules[r][c - 1]) {
+              run++;
+            } else {
+              if (run >= 5) penalty += 3 + (run - 5);
+              run = 1;
+            }
+          }
+          if (run >= 5) penalty += 3 + (run - 5);
+        }
+
+        for (let c = 0; c < size; c++) {
+          let run = 1;
+          for (let r = 1; r < size; r++) {
+            if (modules[r][c] === modules[r - 1][c]) {
+              run++;
+            } else {
+              if (run >= 5) penalty += 3 + (run - 5);
+              run = 1;
+            }
+          }
+          if (run >= 5) penalty += 3 + (run - 5);
+        }
+
+        for (let r = 0; r < size - 1; r++) {
+          for (let c = 0; c < size - 1; c++) {
+            const v = modules[r][c];
+            if (v === modules[r][c + 1] && v === modules[r + 1][c] && v === modules[r + 1][c + 1]) {
+              penalty += 3;
+            }
+          }
+        }
+
+        return penalty;
+      }
+
+      function encodeBytes(text) {
+        const bytes = Array.from(new TextEncoder().encode(text));
+        let ver = 1;
+        for (; ver <= 10; ver++) {
+          const [totalCw, ecPerBlock, blocks] = VERSIONS[ver];
+          const dataCw = totalCw - ecPerBlock * blocks;
+          const countBits = ver <= 9 ? 8 : 16;
+          const neededBits = 4 + countBits + bytes.length * 8;
+          if (Math.ceil(neededBits / 8) <= dataCw) break;
+        }
+        if (ver > 10) ver = 10;
+
+        const [totalCw, ecPerBlock, blocks, alignCoords] = VERSIONS[ver];
+        const totalDataCw = totalCw - ecPerBlock * blocks;
+        const countBits = ver <= 9 ? 8 : 16;
+
+        const bits = [];
+        const pushBits = (value, len) => {
+          for (let i = len - 1; i >= 0; i--) {
+            bits.push((value >>> i) & 1);
+          }
+        };
+
+        pushBits(0b0100, 4);
+        pushBits(bytes.length, countBits);
+        bytes.forEach((b) => pushBits(b, 8));
+
+        const capacityBits = totalDataCw * 8;
+        const terminatorLen = Math.min(4, capacityBits - bits.length);
+        if (terminatorLen > 0) pushBits(0, terminatorLen);
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        const dataBytes = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let b = 0;
+          for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+          dataBytes.push(b);
+        }
+
+        const padSequence = [0xec, 0x11];
+        let padIdx = 0;
+        while (dataBytes.length < totalDataCw) {
+          dataBytes.push(padSequence[padIdx % 2]);
+          padIdx++;
+        }
+
+        const shortBlockLen = Math.floor(totalDataCw / blocks);
+        const longBlockCount = totalDataCw % blocks;
+        const dataBlocks = [];
+        const ecBlocks = [];
+        let cursor = 0;
+
+        for (let b = 0; b < blocks; b++) {
+          const isLong = b >= blocks - longBlockCount;
+          const len = shortBlockLen + (isLong ? 1 : 0);
+          const blockSlice = dataBytes.slice(cursor, cursor + len);
+          cursor += len;
+          dataBlocks.push(blockSlice);
+          ecBlocks.push(computeRsEc(blockSlice, ecPerBlock));
+        }
+
+        const interleaved = [];
+        const maxDataLen = shortBlockLen + (longBlockCount > 0 ? 1 : 0);
+        for (let i = 0; i < maxDataLen; i++) {
+          for (let b = 0; b < blocks; b++) {
+            if (i < dataBlocks[b].length) interleaved.push(dataBlocks[b][i]);
+          }
+        }
+        for (let i = 0; i < ecPerBlock; i++) {
+          for (let b = 0; b < blocks; b++) {
+            interleaved.push(ecBlocks[b][i]);
+          }
+        }
+
+        const size = ver * 4 + 17;
+        const baseModules = Array.from({ length: size }, () => new Array(size).fill(null));
+        const isFunction = Array.from({ length: size }, () => new Array(size).fill(false));
+
+        function setFunc(r, c, dark) {
+          if (r >= 0 && r < size && c >= 0 && c < size) {
+            baseModules[r][c] = dark;
+            isFunction[r][c] = true;
+          }
+        }
+
+        function drawFinderPattern(r, c) {
+          for (let dr = -1; dr <= 7; dr++) {
+            for (let dc = -1; dc <= 7; dc++) {
+              const inBox = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+              const isOuter = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+              const isCenter = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+              setFunc(r + dr, c + dc, inBox && (isOuter || isCenter));
+            }
+          }
+        }
+
+        drawFinderPattern(0, 0);
+        drawFinderPattern(0, size - 7);
+        drawFinderPattern(size - 7, 0);
+
+        for (let i = 0; i < alignCoords.length; i++) {
+          for (let j = 0; j < alignCoords.length; j++) {
+            const ar = alignCoords[i];
+            const ac = alignCoords[j];
+            if (isFunction[ar][ac]) continue;
+            for (let dr = -2; dr <= 2; dr++) {
+              for (let dc = -2; dc <= 2; dc++) {
+                const dark = Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0);
+                setFunc(ar + dr, ac + dc, dark);
+              }
+            }
+          }
+        }
+
+        for (let i = 8; i < size - 8; i++) {
+          if (!isFunction[6][i]) setFunc(6, i, i % 2 === 0);
+          if (!isFunction[i][6]) setFunc(i, 6, i % 2 === 0);
+        }
+
+        for (let i = 0; i < 9; i++) {
+          if (!isFunction[8][i]) isFunction[8][i] = true;
+          if (!isFunction[i][8]) isFunction[i][8] = true;
+        }
+        for (let i = 0; i < 8; i++) {
+          if (!isFunction[8][size - 1 - i]) isFunction[8][size - 1 - i] = true;
+          if (!isFunction[size - 1 - i][8]) isFunction[size - 1 - i][8] = true;
+        }
+        setFunc(size - 8, 8, true);
+
+        if (ver >= 7) {
+          let rem = ver << 12;
+          const vPoly = 0x1f25;
+          for (let i = 17; i >= 12; i--) {
+            if ((rem >>> i) & 1) {
+              rem ^= vPoly << (i - 12);
+            }
+          }
+          const vBits = (ver << 12) | rem;
+          for (let i = 0; i < 18; i++) {
+            const dark = ((vBits >>> i) & 1) === 1;
+            const r = Math.floor(i / 3);
+            const c = size - 11 + (i % 3);
+            setFunc(size - 11 + (i % 3), Math.floor(i / 3), dark);
+            setFunc(r, c, dark);
+          }
+        }
+
+        const streamBits = [];
+        interleaved.forEach((byte) => {
+          for (let i = 7; i >= 0; i--) streamBits.push((byte >>> i) & 1);
+        });
+
+        let bestModules = null;
+        let bestScore = Infinity;
+
+        for (let maskId = 0; maskId < 8; maskId++) {
+          const candidate = baseModules.map((row) => row.slice());
+          let bitPtr = 0;
+          let upward = true;
+
+          for (let right = size - 1; right >= 1; right -= 2) {
+            if (right === 6) right = 5;
+            for (let step = 0; step < size; step++) {
+              const r = upward ? size - 1 - step : step;
+              for (let dx = 0; dx < 2; dx++) {
+                const c = right - dx;
+                if (!isFunction[r][c]) {
+                  const raw = bitPtr < streamBits.length ? streamBits[bitPtr++] : 0;
+                  const flip = maskCondition(maskId, r, c) ? 1 : 0;
+                  candidate[r][c] = (raw ^ flip) === 1;
+                }
+              }
+            }
+            upward = !upward;
+          }
+
+          applyFormatBits(candidate, maskId);
+          const score = calcPenaltyScore(candidate);
+          if (score < bestScore) {
+            bestScore = score;
+            bestModules = candidate;
+          }
+        }
+
+        return bestModules;
+      }
+
+      return { encodeBytes };
+    })();
+
+    function drawQrToCanvas(canvas, text) {
+      if (!canvas) return;
+      const matrix = QrEncoder.encodeBytes(text);
+      const count = matrix.length;
+      const quiet = 4;
+      const scale = 7;
+      const totalPx = (count + quiet * 2) * scale;
+      canvas.width = totalPx;
+      canvas.height = totalPx;
+
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, totalPx, totalPx);
+
+      ctx.fillStyle = '#0f172a';
+      for (let r = 0; r < count; r++) {
+        for (let c = 0; c < count; c++) {
+          if (matrix[r][c]) {
+            ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+          }
+        }
+      }
+    }
+
+    // =========================================================================
+    // 8. KHỞI TẠO SỰ KIỆN KHI TẢI TRANG
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.segment-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectSegmentFilter(btn.getAttribute('data-segment'));
+        });
+      });
+
+      document.getElementById('detailAddToCartBtn').addEventListener('click', () => {
+        if (!activeDetailItemId) return;
+        const size = document.getElementById('detailSizeSelect').value;
+        const sweetness = document.getElementById('detailSweetSelect').value;
+        const ice = document.getElementById('detailIceSelect').value;
+        addItemToCart(activeDetailItemId, size, sweetness, ice, false);
+        closeProductDetailModal();
+      });
+
+      document.getElementById('detailBuyNowBtn').addEventListener('click', () => {
+        if (!activeDetailItemId) return;
+        const size = document.getElementById('detailSizeSelect').value;
+        const sweetness = document.getElementById('detailSweetSelect').value;
+        const ice = document.getElementById('detailIceSelect').value;
+        const targetId = activeDetailItemId;
+        closeProductDetailModal();
+        openBuyNowChoiceModal({ itemId: targetId, sizeCode: size, sweetness, ice });
+      });
+
+      document.getElementById('productDetailModal').addEventListener('click', (e) => {
+        if (e.target.id === 'productDetailModal') closeProductDetailModal();
+      });
+      document.getElementById('buyNowPaymentChoiceModal').addEventListener('click', (e) => {
+        if (e.target.id === 'buyNowPaymentChoiceModal') closeBuyNowChoiceModal();
+      });
+      document.getElementById('cartDrawerBackdrop').addEventListener('click', (e) => {
+        if (e.target.id === 'cartDrawerBackdrop') closeCartDrawer();
+      });
+      document.getElementById('vietQrModal').addEventListener('click', (e) => {
+        if (e.target.id === 'vietQrModal') closeVietQrModal();
+      });
+      document.getElementById('authModal').addEventListener('click', (e) => {
+        if (e.target.id === 'authModal') closeAuthModal();
+      });
+      document.getElementById('rewardsModal').addEventListener('click', (e) => {
+        if (e.target.id === 'rewardsModal') closeRewardsModal();
+      });
+
+      updateAuthHeaderUI();
+      renderMenu();
+      renderCart();
+    });
+  </script>
+</body>
+</html>
